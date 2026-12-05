@@ -20,6 +20,7 @@ export interface LibraryIndex {
   init: { args: Arg[], segments: Segment[] } | null
   keywords: KeywordEntry[]
   shared: KeywordEntry[]
+  archive: { version: string, url: string }[]
 }
 export interface ReferenceIndex { version: string, libraries: LibraryIndex[], types: { name: string, path: string, kind: string }[] }
 export interface KeywordPage {

@@ -11,6 +11,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { archiveUrl, olderThan } from '../lib/reference/archive.mjs'
 import { buildReference } from '../lib/reference/build.mjs'
 import { LIBRARIES } from '../lib/reference/libraries.mjs'
 import { BASE } from '../site.config.mjs'
@@ -27,6 +28,12 @@ for (const lib of LIBRARIES) {
 }
 
 const { index, keywords, types } = await buildReference(specs, { version, base: BASE })
+
+// Older releases, linked to the library repository's archived Libdoc pages.
+const archive = existsSync('content/archive.json') ? JSON.parse(readFileSync('content/archive.json', 'utf8')).libraries : {}
+for (const lib of index.libraries) {
+  lib.archive = olderThan(archive[lib.name] ?? [], version).map(v => ({ version: v, url: archiveUrl(lib.archivePrefix, v) }))
+}
 
 const write = (path, data) => {
   mkdirSync(dirname(join(OUT, path)), { recursive: true })

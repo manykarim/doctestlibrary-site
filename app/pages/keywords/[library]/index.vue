@@ -82,6 +82,13 @@ usePageMeta({
       </ul>
     </template>
 
+    <template v-if="lib.archive.length">
+      <h2 id="older-versions">
+        Older versions
+      </h2>
+      <ArchiveList :library="lib.name" :versions="lib.archive" />
+    </template>
+
     <h2 id="library-documentation">
       Library documentation
     </h2>
