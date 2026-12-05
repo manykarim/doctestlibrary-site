@@ -109,7 +109,7 @@ jobs:
       - name: Keyword reference, release notes, archive links, versions
         run: |
           set -euo pipefail
-          PYTHON=python scripts/fetch-libdoc.sh "$VERSION" --latest
+          PYTHON=python bash scripts/fetch-libdoc.sh "$VERSION" --latest
           node scripts/build-releases.mjs
           node scripts/build-archive.mjs
           node -e 'const f="content/versions.json";const v=JSON.parse(require("fs").readFileSync(f));v.doctest=process.argv[1];require("fs").writeFileSync(f,JSON.stringify(v,null,2)+"\n")' "$VERSION"
