@@ -1,0 +1,73 @@
+{
+ "specversion": 4,
+ "name": "DocTest.CapabilityCheck",
+ "doc": "<p>Preflight capability checker for the DocTest library.</p>\n<p>Provides a keyword to detect whether optional external binaries and Python packages required by various DocTest features are installed.</p>",
+ "version": "0.37.0",
+ "type": "LIBRARY",
+ "scope": "GLOBAL",
+ "docFormat": "HTML",
+ "source": "DocTest/CapabilityCheck.py",
+ "lineno": 271,
+ "tags": [],
+ "inits": [],
+ "keywords": [
+  {
+   "name": "Check DocTest Environment",
+   "doc": "<p>Check and report available capabilities for DocTest library.</p>\n<p>Returns a structured <code>dict</code> keyed by capability name and logs a human-readable report.</p>\n<p>Example:</p>\n<table border=\"1\">\n<tr>\n<td>${caps}=</td>\n<td>Check DocTest Environment</td>\n</tr>\n<tr>\n<td>Log</td>\n<td>${caps}</td>\n</tr>\n</table>",
+   "shortdoc": "Check and report available capabilities for DocTest library.",
+   "args": [],
+   "returnType": {
+    "name": "Dict",
+    "typedoc": "dictionary",
+    "nested": [
+     {
+      "name": "str",
+      "typedoc": "string",
+      "nested": [],
+      "union": false,
+      "alias": null
+     },
+     {
+      "name": "Dict",
+      "typedoc": "dictionary",
+      "nested": [],
+      "union": false,
+      "alias": null
+     }
+    ],
+    "union": false,
+    "alias": null
+   },
+   "returnDoc": "",
+   "raises": {},
+   "tags": [],
+   "source": "DocTest/CapabilityCheck.py",
+   "lineno": 281
+  }
+ ],
+ "typedocs": [
+  {
+   "type": "Standard",
+   "name": "dictionary",
+   "doc": "<p>Strings must be Python <a href=\"https://docs.python.org/library/stdtypes.html#dict\">dictionary</a> literals. They are converted to actual dictionaries using the <a href=\"https://docs.python.org/library/ast.html#ast.literal_eval\">ast.literal_eval</a> function. They can contain any values <code>ast.literal_eval</code> supports, including dictionaries and other collections.</p>\n<p>Any mapping is accepted and converted to a <code>dict</code>.</p>\n<p>If the type has nested types like <code>dict[str, int]</code>, items are converted to those types automatically. This in new in Robot Framework 6.0.</p>\n<p>Examples: <code>{'a': 1, 'b': 2}</code>, <code>{'key': 1, 'nested': {'key': 2}}</code></p>",
+   "usages": [
+    "Check DocTest Environment"
+   ],
+   "accepts": [
+    "string",
+    "Mapping"
+   ]
+  },
+  {
+   "type": "Standard",
+   "name": "string",
+   "doc": "<p>All arguments are converted to Unicode strings.</p>\n<p>Most values are converted simply by using <code>str(value)</code>. An exception is that bytes are mapped directly to Unicode code points with same ordinals. This means that, for example, <code>b\"hyv\\xe4\"</code> becomes <code>\"hyvä\"</code>.</p>\n<p>Converting bytes specially is new Robot Framework 7.4.</p>",
+   "usages": [
+    "Check DocTest Environment"
+   ],
+   "accepts": [
+    "Any"
+   ]
+  }
+ ]
+}
