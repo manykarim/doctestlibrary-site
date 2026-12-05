@@ -7,14 +7,15 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "node scripts/build-reference.mjs && nuxt dev",
+    "dev": "node scripts/build-reference.mjs && node scripts/build-examples.mjs && nuxt dev",
     "libdoc": "node scripts/build-reference.mjs",
+    "examples": "node scripts/build-examples.mjs",
     "build": "nuxt build",
-    "generate": "node scripts/build-reference.mjs && nuxt generate && node scripts/postgenerate.mjs",
+    "generate": "node scripts/build-reference.mjs && node scripts/build-examples.mjs && nuxt generate && node scripts/postgenerate.mjs",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "test": "vitest run",
-    "verify": "vitest run && node scripts/build-reference.mjs && nuxt generate && node scripts/postgenerate.mjs && node scripts/check-output.mjs"
+    "verify": "vitest run && node scripts/build-reference.mjs && node scripts/build-examples.mjs && nuxt generate && node scripts/postgenerate.mjs && node scripts/check-output.mjs"
   },
   "dependencies": {
     "@nuxt/content": "3.17.0",

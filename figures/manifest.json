@@ -24,11 +24,11 @@
       "inputs": [
         {
           "file": "inputs/label_reference.png",
-          "sha256": "a996779dc28eaab9ec81ce5bcf51bc9d2ee4fc08299bb467aad89b301e570a06"
+          "sha256": "6bc19265002884bd8900b1134853888447361e3014f10a29bc257ec66f55ac76"
         },
         {
           "file": "inputs/label_candidate.png",
-          "sha256": "978f3aca5c957c11fed427f9d2592d10d03f68815406a203cad17a1001d87960"
+          "sha256": "841b88716317df4d7bfde0c6b9f1a0992f7c70399a773f0db07fd6a9b9eed6e8"
         }
       ],
       "images": {
@@ -36,23 +36,29 @@
           "file": "figures/label-date/reference.webp",
           "width": 640,
           "height": 380,
-          "sha256": "7a364fbed8ebea8b3277e18a5df4e0c9de90a0be6909fa7d40e23979f11d24ff"
+          "sha256": "8116b1e04d8e4915c4331d149bde3b976f0ac9349376eb9dc9db90a8615d4d51"
         },
         "candidate": {
           "file": "figures/label-date/candidate.webp",
           "width": 640,
           "height": 380,
-          "sha256": "19f93efe1bdd7e84230d2c26c98d5c0e4d46f2cb01cdbdf5e0ccb4323aceb36f"
+          "sha256": "27f144ee7b864777316afb357c516f9ab4ebfd2f80fc614d8291a237e1428f00"
         }
       },
-      "score": 0.004712844872697519,
+      "score": 0.0023889540934630693,
       "notes": [],
       "regions": [
         {
-          "x": 273,
+          "x": 307,
           "y": 155,
-          "width": 55,
-          "height": 17
+          "width": 26,
+          "height": 18
+        },
+        {
+          "x": 278,
+          "y": 155,
+          "width": 11,
+          "height": 18
         }
       ]
     },
@@ -72,11 +78,11 @@
       "inputs": [
         {
           "file": "inputs/label_reference.png",
-          "sha256": "a996779dc28eaab9ec81ce5bcf51bc9d2ee4fc08299bb467aad89b301e570a06"
+          "sha256": "6bc19265002884bd8900b1134853888447361e3014f10a29bc257ec66f55ac76"
         },
         {
           "file": "inputs/label_candidate.png",
-          "sha256": "978f3aca5c957c11fed427f9d2592d10d03f68815406a203cad17a1001d87960"
+          "sha256": "841b88716317df4d7bfde0c6b9f1a0992f7c70399a773f0db07fd6a9b9eed6e8"
         },
         {
           "file": "inputs/label_date_mask.json",
@@ -88,13 +94,13 @@
           "file": "figures/label-date-masked/reference.webp",
           "width": 640,
           "height": 380,
-          "sha256": "7a364fbed8ebea8b3277e18a5df4e0c9de90a0be6909fa7d40e23979f11d24ff"
+          "sha256": "8116b1e04d8e4915c4331d149bde3b976f0ac9349376eb9dc9db90a8615d4d51"
         },
         "candidate": {
           "file": "figures/label-date-masked/candidate.webp",
           "width": 640,
           "height": 380,
-          "sha256": "19f93efe1bdd7e84230d2c26c98d5c0e4d46f2cb01cdbdf5e0ccb4323aceb36f"
+          "sha256": "27f144ee7b864777316afb357c516f9ab4ebfd2f80fc614d8291a237e1428f00"
         }
       },
       "score": null,
@@ -157,11 +163,11 @@
       "inputs": [
         {
           "file": "inputs/status_red.png",
-          "sha256": "1648e534ac51fe84c71f6d196df108eb644a628a535406606c4f5c091da411c1"
+          "sha256": "b420465b49ac5dd3a39a1dd22f468dfde59057fe6a6f627784462d9f78e1462d"
         },
         {
           "file": "inputs/status_green.png",
-          "sha256": "782b4348842649b1498811ac6e7f0e4d82aef9134a0be3be5c7c4d2c811a4e1b"
+          "sha256": "af7cfa95b95058a33201c0cd100799700d714d7a32a55d6f5099961df4754667"
         }
       ],
       "images": {
@@ -169,23 +175,25 @@
           "file": "figures/status-color/reference.webp",
           "width": 480,
           "height": 200,
-          "sha256": "6f2aa9082c2fce82fda6ecd29998483e6a0339655739c9e09fc916120bae7946"
+          "sha256": "00ee8771c83f99b125c1b8ca352a9b242992616141e9283ec6f4671d2e9e447c"
         },
         "candidate": {
           "file": "figures/status-color/candidate.webp",
           "width": 480,
           "height": 200,
-          "sha256": "e4951ccd75dd4c67d702f631bc353d65721a21e9bfc3214fc605be1c6829b435"
+          "sha256": "f8a74a1d5aaecb04ce163487ad0555d1451c661707d6010546facf2b2da3c7b6"
         }
       },
-      "score": 2.61205174822976e-07,
-      "notes": [],
+      "score": 0.0,
+      "notes": [
+        "Colour differences detected: 23865 px (24.86%) changed colour at the same brightness (color_threshold=0.0)."
+      ],
       "regions": [
         {
-          "x": 131,
-          "y": 109,
-          "width": 44,
-          "height": 22
+          "x": 20,
+          "y": 76,
+          "width": 285,
+          "height": 89
         }
       ]
     },
@@ -375,11 +383,11 @@
       "inputs": [
         {
           "file": "inputs/invoice.ps",
-          "sha256": "20515005cbb3ed9c32c15c24eeba01eaa838a6f5d300ae632ce2f4d3e8680506"
+          "sha256": "5299a54b8e8858d79b0d03c2944ad4057d9a9b2dc44b624b0d29a5d1791fff35"
         },
         {
           "file": "inputs/invoice_diff_date_id.ps",
-          "sha256": "e0005c09dae01ccd8152b016c8d6ef9d9c9618f23af9a9dac5f6bb494d241c8d"
+          "sha256": "9b6bc8042b3cf1bbc1333abb252cdbbdcb47744a0254c65f05e9ab48af415f56"
         }
       ],
       "findings": [

@@ -8,6 +8,8 @@
       <nav class="site-nav" aria-label="Main">
         <NuxtLink to="/docs">Guides</NuxtLink>
         <NuxtLink to="/keywords">Keywords</NuxtLink>
+        <NuxtLink to="/releases">Releases</NuxtLink>
+        <NuxtLink to="/community">Community</NuxtLink>
         <a href="https://github.com/manykarim/robotframework-doctestlibrary">GitHub</a>
       </nav>
       <ThemeToggle />

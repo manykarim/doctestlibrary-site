@@ -31,6 +31,14 @@ await withSite(async (open) => {
   const promptText = await term.locator('[data-shell=powershell] pre').innerText()
   check(!promptText.includes('PS>'), 'the prompt is part of the selectable text')
 
+  // Plates built from example files (Shiki HTML) render one row per line too.
+  const landing = await open('', { js: false })
+  const example = landing.locator('.code-plate').first()
+  const exampleRows = await example.locator('.line').evaluateAll(lines => new Set(lines.map(l => Math.round(l.getBoundingClientRect().top))).size)
+  check(exampleRows === await example.locator('.line').count(), `example plate lines do not each render on their own row (${exampleRows} rows)`)
+  check(await example.locator('pre').evaluate(e => e.innerText.split('\n').filter(Boolean).length) === exampleRows - 1,
+    'example plate renders empty extra lines')
+
   const live = await open('styleguide')
   await live.context().grantPermissions(['clipboard-read', 'clipboard-write'])
   await live.locator('.terminal-block [data-shell=bash] .copy-button').click()

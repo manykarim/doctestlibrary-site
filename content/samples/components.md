@@ -42,5 +42,5 @@ Version marker: :since{v="0.37.0"}
 
 | Argument | Default | Meaning |
 |---|---|---|
-| `threshold` | `0.0` | Share of differing pixels that still passes |
+| `threshold` | `0.0` | Largest difference score (1 − SSIM) a page may have and pass |
 | `move_tolerance` | `None` | Largest movement in pixels accepted as moved, not changed |
