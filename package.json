@@ -9,11 +9,11 @@
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",
-    "generate": "nuxt generate",
+    "generate": "nuxt generate && node scripts/postgenerate.mjs",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "test": "vitest run",
-    "verify": "vitest run && nuxt generate && node scripts/check-output.mjs"
+    "verify": "vitest run && nuxt generate && node scripts/postgenerate.mjs && node scripts/check-output.mjs"
   },
   "dependencies": {
     "@nuxt/content": "3.17.0",

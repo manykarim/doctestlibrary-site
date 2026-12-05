@@ -12,7 +12,7 @@ describe('output checks', () => {
       'logo.svg': '<svg/>',
       '_nuxt/app.css': `a{background:url(${BASE}logo.svg)}`,
     })
-    expect(runChecks(dir, BASE)).toEqual([])
+    expect(runChecks(dir, { only: ['paths', 'metadata'] })).toEqual([])
   })
 
   it.each([
@@ -22,18 +22,18 @@ describe('output checks', () => {
     ['url()', `<div style="background:url('/a.svg')"></div>`],
   ])('reject a root-relative %s', (kind, body) => {
     const dir = fakeSite({ 'index.html': page(body), 'a.svg': '<svg/>' })
-    const problems = runChecks(dir, BASE)
+    const problems = runChecks(dir, { only: ['paths', 'metadata'] })
     expect(problems.some(p => p.includes('starts at the host root') && p.includes(kind))).toBe(true)
   })
 
   it('reject a root-relative url() in CSS', () => {
     const dir = fakeSite({ 'index.html': page(), '_nuxt/a.css': 'a{background:url(/x.png)}' })
-    expect(runChecks(dir, BASE)).toEqual([expect.stringContaining('_nuxt/a.css: url() "/x.png"')])
+    expect(runChecks(dir, { only: ['paths', 'metadata'] })).toEqual([expect.stringContaining('_nuxt/a.css: url() "/x.png"')])
   })
 
   it('reject a link to a missing page and name source and target', () => {
     const dir = fakeSite({ 'index.html': page(`<a href="${BASE}docs/missing">x</a>`) })
-    expect(runChecks(dir, BASE)).toEqual([
+    expect(runChecks(dir, { only: ['paths', 'metadata'] })).toEqual([
       `index.html: href "${BASE}docs/missing" points to a page or file that does not exist`,
     ])
   })
@@ -43,6 +43,6 @@ describe('output checks', () => {
       'index.html': '<html><head><title></title></head><body></body></html>',
       '200.html': '<html></html>',
     })
-    expect(runChecks(dir, BASE)).toEqual(['index.html: no title', 'index.html: no description'])
+    expect(runChecks(dir, { only: ['paths', 'metadata'] })).toEqual(['index.html: no title', 'index.html: no description'])
   })
 })
