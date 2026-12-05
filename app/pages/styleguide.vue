@@ -38,6 +38,12 @@ const colorGroups = groups.filter(g => g.names.length)
     </section>
 
     <section>
+      <h2>Theme toggle</h2>
+      <p>Shown only with JavaScript; it switches the theme and remembers the choice.</p>
+      <ThemeToggle />
+    </section>
+
+    <section>
       <h2>Mark</h2>
       <div class="mark-row">
         <div class="mark-tile">

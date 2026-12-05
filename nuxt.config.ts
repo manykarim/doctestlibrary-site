@@ -42,6 +42,14 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       ],
       link: [{ rel: 'icon', type: 'image/svg+xml', href: `${BASE}favicon.svg` }],
+      script: [
+        {
+          // Applies a stored theme choice before first paint (ThemeToggle.vue).
+          innerHTML: "try{var t=localStorage.getItem('doctest-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}",
+          tagPosition: 'head',
+          tagPriority: 'critical',
+        },
+      ],
     },
   },
 })

@@ -23,11 +23,12 @@ export async function withSite(fn, port = 4174) {
   const origin = `http://localhost:${port}`
   try {
     return await fn(async (path, { width = 1280, dark = false, js = true } = {}) => {
-      const page = await browser.newPage({
+      const context = await browser.newContext({
         viewport: { width, height: 900 },
         colorScheme: dark ? 'dark' : 'light',
         javaScriptEnabled: js,
       })
+      const page = await context.newPage()
       page.requested = []
       page.on('request', r => page.requested.push(r.url()))
       await page.goto(`${origin}${BASE}${path.replace(/^\//, '')}`, { waitUntil: 'networkidle' })
