@@ -126,7 +126,12 @@ jobs:
       - name: Verify the site
         run: pnpm verify
 
+      # Failing examples do not stop the import: a release that changes
+      # behavior is exactly when guides need updating. The result is listed in
+      # the pull request as something to fix before merging.
       - name: Run the examples against the new release
+        id: examples
+        continue-on-error: true
         run: |
           set -euo pipefail
           sudo apt-get update && sudo apt-get install -y tesseract-ocr ghostscript libzbar0 libdmtx0b
@@ -143,6 +148,8 @@ jobs:
           retention-days: 30
 
       - name: Open the pull request
+        env:
+          EXAMPLES: ${{ steps.examples.outcome }}
         run: |
           set -euo pipefail
           BRANCH="library-release/$VERSION"
@@ -160,7 +167,13 @@ jobs:
           {
             echo "DocTest **$VERSION** is on PyPI. This updates the keyword reference, the release notes, the archive links, the documented version and the examples' DocTest version."
             echo
-            echo "Verified by [this run]($RUN_URL): \`pnpm verify\` and every example against $VERSION passed. The generated site is attached to the run as \`site-$VERSION\`."
+            echo "Verified by [this run]($RUN_URL): \`pnpm verify\` passed. The generated site is attached to the run as \`site-$VERSION\`."
+            if [ "$EXAMPLES" = "success" ]; then
+              echo "Every example passed against $VERSION."
+            else
+              echo
+              echo "> **Examples fail against $VERSION.** See the run's \"Run the examples\" step; update the examples and the guides that show them before merging."
+            fi
             echo
             echo "### Keyword changes since $PREVIOUS"
             echo
@@ -169,6 +182,7 @@ jobs:
             echo "### Review before merging"
             echo
             cat "$RUNNER_TEMP/review.md"
+            [ "$EXAMPLES" = "success" ] || echo "- [ ] Fix the examples that fail against $VERSION"
             echo "- [ ] \`/keywords\` and \`/releases/$VERSION\` read correctly in the attached site"
           } > "$RUNNER_TEMP/body.md"
           EXISTING="$(gh pr list --state open --head "$BRANCH" --json number -q '.[0].number')"
