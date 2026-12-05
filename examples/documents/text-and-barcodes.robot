@@ -11,7 +11,7 @@ Text of a PDF
     Should Contain    ${text}    INV-2025-001234
 
 Text of an image, with OCR
-    Get Text    ${INPUTS}/label_reference.png    contains    Ship date 2026-11-30
+    Get Text    ${INPUTS}/label_reference.png    contains    SHIPPING LABEL
 
 Text of one area
     ${area}    Create Dictionary    x=${180}    y=${142}    width=${260}    height=${40}

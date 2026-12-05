@@ -26,7 +26,7 @@ The keywords take an assertion operator and an expected value, so reading and
 checking is one step:
 
 ```robot-repl
-Get Text    label.png    contains    Ship date 2026-11-30
+Get Text    label.png    contains    SHIPPING LABEL
 ```
 
 The operators are those of the `AssertionOperator` type, such as `==`, `!=`,
@@ -47,7 +47,11 @@ codes and EAN, with ZBar. Both libraries must be installed on the system.
 
 ## OCR quality
 
-OCR results depend on the resolution and on the Tesseract language model.
+OCR results depend on the resolution, the Tesseract version and its language
+model. The shipping label in the examples reads `Ship date 2026-11-30` with
+Tesseract 5.5 on Windows and `Ship date 2026-11-50` with the Tesseract package
+of Ubuntu. Assert on OCR text with care: prefer a PDF's text layer where there
+is one, and a `contains` check on distinctive words over an exact match.
 The default engine runs Tesseract on the whole page. `ocr_engine=east` first
 detects text regions with the EAST model and then reads each region
 separately.
