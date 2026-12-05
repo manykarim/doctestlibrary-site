@@ -1,4 +1,16 @@
+import { readdirSync } from 'node:fs'
+import { join, relative, sep } from 'node:path'
+import { LANGS, plateTheme } from './lib/languages.mjs'
 import { BASE, SITE_NAME, SITE_URL, isLaunched } from './site.config.mjs'
+
+/*
+ * Every guide is prerendered even before a page links to it; the crawler
+ * finds the rest (keywords, releases) from links.
+ */
+const guideRoutes = readdirSync('content/docs', { recursive: true, withFileTypes: true })
+  .filter(e => e.isFile() && e.name.endsWith('.md'))
+  .map(e => relative('content', join(e.parentPath, e.name)).split(sep).join('/'))
+  .map(p => `/${p.replace(/(^|\/)index\.md$/, '').replace(/\.md$/, '')}`)
 
 /*
  * The site is a GitHub Pages project site: everything lives under
@@ -10,8 +22,17 @@ export default defineNuxtConfig({
   modules: ['@nuxt/content'],
   devtools: { enabled: false },
 
-  // node:sqlite instead of a native better-sqlite3 build.
-  content: { experimental: { sqliteConnector: 'native' } },
+  content: {
+    // node:sqlite instead of a native better-sqlite3 build.
+    experimental: { sqliteConnector: 'native' },
+    // Code is highlighted when the content is built; no highlighter ships
+    // to the browser (scripts/checks/bundle.mjs).
+    build: {
+      markdown: {
+        highlight: { theme: { default: plateTheme }, langs: LANGS },
+      },
+    },
+  },
 
   runtimeConfig: {
     public: { siteUrl: SITE_URL, siteName: SITE_NAME, launched: isLaunched() },
@@ -22,7 +43,7 @@ export default defineNuxtConfig({
     preset: 'github-pages',
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/not-found', '/styleguide'],
+      routes: ['/', '/not-found', '/styleguide', ...guideRoutes],
       failOnError: true,
       // On Windows, two workers rendering the same route race on a rename in
       // Nuxt's payload cache (EPERM). One route at a time avoids it; CI runs

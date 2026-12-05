@@ -23,6 +23,7 @@
   },
   "devDependencies": {
     "playwright-core": "1.65.2",
+    "shiki": "4.6.0",
     "vitest": "5.1.2"
   }
 }

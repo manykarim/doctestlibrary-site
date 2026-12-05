@@ -1,4 +1,5 @@
 import { BASE, isLaunched } from '../../site.config.mjs'
+import { checkBundle } from './bundle.mjs'
 import { checkMetadata } from './metadata.mjs'
 import { checkPaths } from './paths.mjs'
 import { checkPreviewMode } from './preview.mjs'
@@ -14,6 +15,7 @@ export function runChecks(dir, { base = BASE, launched = isLaunched(), only } = 
     paths: () => checkPaths(dir, base),
     metadata: () => checkMetadata(dir),
     preview: () => checkPreviewMode(dir, launched),
+    bundle: () => checkBundle(dir),
   }
   return Object.entries(checks)
     .filter(([name]) => !only || only.includes(name))
