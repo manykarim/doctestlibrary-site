@@ -13,6 +13,14 @@ const guideRoutes = readdirSync('content/docs', { recursive: true, withFileTypes
   .map(p => `/${p.replace(/(^|\/)index\.md$/, '').replace(/\.md$/, '')}`)
 
 /*
+ * Release pages, listed explicitly: the crawler skips links whose last
+ * segment looks like a file name, and `/releases/0.37.0` reads as one.
+ */
+const releaseRoutes = readdirSync('content/releases')
+  .filter(f => f.endsWith('.md'))
+  .map(f => `/releases/${f.replace(/\.md$/, '')}`)
+
+/*
  * The site is a GitHub Pages project site: everything lives under
  * /doctestlibrary-site/, in development too, so a root-relative path that
  * would break in production also breaks locally.
@@ -43,10 +51,13 @@ export default defineNuxtConfig({
     preset: 'github-pages',
     // The generated keyword reference (scripts/build-reference.mjs), read by
     // server/api/reference during prerendering only.
-    serverAssets: [{ baseName: 'reference', dir: '../app/generated/reference' }],
+    serverAssets: [
+      { baseName: 'reference', dir: '../app/generated/reference' },
+      { baseName: 'examples', dir: '../app/generated/examples' },
+    ],
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/not-found', '/styleguide', ...guideRoutes],
+      routes: ['/', '/not-found', '/styleguide', '/releases', '/community', ...guideRoutes, ...releaseRoutes],
       failOnError: true,
       // On Windows, two workers rendering the same route race on a rename in
       // Nuxt's payload cache (EPERM). One route at a time avoids it; CI runs

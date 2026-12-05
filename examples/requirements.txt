@@ -1,0 +1,3 @@
+# DocTest version the examples are run against in CI. The release import
+# updates it together with the keyword reference.
+robotframework-doctestlibrary==0.37.0

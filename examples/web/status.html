@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Build status</title>
+<style>
+  body { margin: 0; padding: 32px; font: 16px/1.5 system-ui, sans-serif; background: #fff; color: #16191c; }
+  h1 { margin: 0 0 16px; font-size: 28px; }
+  .card { width: 420px; padding: 20px; border: 1px solid #dce0e3; border-radius: 8px; }
+  .ok { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #17723f; color: #fff; }
+  #clock { color: #4f5861; }
+</style>
+</head>
+<body>
+  <h1>Build status</h1>
+  <div class="card">
+    <p><span class="ok">Deployed</span></p>
+    <p>Version 2.4.1, production</p>
+    <p>Last check: <span id="clock"></span></p>
+  </div>
+  <script>
+    // Changes on every load, like a real timestamp: the test ignores it.
+    document.getElementById('clock').textContent = new Date().toISOString()
+  </script>
+</body>
+</html>

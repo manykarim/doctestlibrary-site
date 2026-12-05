@@ -67,8 +67,45 @@ jobs:
       - run: python -m pip install -r figures/requirements-test.txt
       - run: python -m pytest -q -p no:cacheprovider figures/tests
 
+  examples:
+    # Every example a guide shows is run here against the documented release.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: System tools
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr ghostscript libzbar0 libdmtx0b
+      - run: python -m pip install -r examples/requirements.txt
+      - name: Quick start, as the landing page shows it
+        run: |
+          set -euo pipefail
+          dir="$(mktemp -d)"
+          cp public/downloads/label_reference.png public/downloads/label_candidate.png examples/quickstart/compare.robot "$dir"
+          cd "$dir" && robot --outputdir out compare.robot
+      - name: Guide examples
+        # The quick start runs above, from a folder like a reader's; web
+        # examples need a browser and run in their own step.
+        run: |
+          set -euo pipefail
+          suites=$(ls -d examples/*/ | grep -v -e quickstart -e web)
+          robot --outputdir results/examples $suites
+      - name: Web examples
+        run: |
+          set -euo pipefail
+          python -m pip install -r examples/requirements-web.txt
+          rfbrowser init chromium
+          robot --outputdir results/web examples/web
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: example-results
+          path: results/
+          retention-days: 14
+
   deploy:
-    needs: [verify, figures-tests]
+    needs: [verify, figures-tests, examples]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:

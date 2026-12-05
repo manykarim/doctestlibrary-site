@@ -17,6 +17,16 @@ export default defineContentConfig({
         since: z.string().optional(),
       }),
     }),
+    // Release notes imported from GitHub (scripts/build-releases.mjs).
+    releases: defineCollection({
+      type: 'page',
+      source: 'releases/*.md',
+      schema: z.object({ version: z.string(), date: z.string(), url: z.string() }),
+    }),
+    // Authored pages outside the guides.
+    pages: defineCollection({ type: 'page', source: 'community.md' }),
+    // The landing page.
+    landing: defineCollection({ type: 'page', source: 'index.md' }),
     // Authored overviews shown above each library's generated reference.
     libraries: defineCollection({
       type: 'page',

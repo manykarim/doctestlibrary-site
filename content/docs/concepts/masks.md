@@ -3,71 +3,93 @@ title: Masks
 description: Exclude dates, IDs and other content that changes on every run from a DocTest comparison, by area, coordinates or text pattern.
 section: concepts
 order: 3
+verified: 0.37.0
 ---
 
 DocTest is a Robot Framework library that compares a reference document or
 image with a candidate. A **mask** tells it which parts to ignore, so a
 comparison fails on real changes and not on a print date or an order number.
+Masks work with `Compare Images` in `DocTest.VisualTest` and with the web
+keywords in `DocTest.WebVisualTest`.
 
-Masks work with `Compare Images` in `DocTest.VisualTest`, and with the web
-comparison keywords in `DocTest.WebVisualTest`. This page is a draft; the full
-guide covers every mask type with figures.
+::comparison-figure{id="label-date-masked"}
+::
 
-## Mask a band at the edge of the page
+## Ways to pass masks
 
-The shortest form masks a percentage of the page from one edge:
+Pass masks with the `mask` argument — as JSON text, a dictionary, a list, a
+`top:10;bottom:10` shorthand, or the path of a `.json` file — or with
+`placeholder_file` and a path to a JSON file. Both arguments can be combined;
+then both sets of masks apply.
 
-```robot [masks.robot]
-*** Settings ***
-Library    DocTest.VisualTest
+::example-file{path="concepts/masks.robot"}
+::
 
-*** Test Cases ***
-Ignore the header and footer
-    Compare Images    reference.pdf    candidate.pdf    mask=top:10;bottom:10
-```
+A mask file holds a list of masks:
 
-`top:10` ignores the top 10 % of every page. Allowed edges are `top`,
-`bottom`, `left` and `right`.
+::example-file{path="concepts/label_date_mask.json"}
+::
 
 ## Mask types
 
-| Type | Masks | Main fields |
+| Type | Masks | Fields |
 |---|---|---|
-| `area` | A band at one edge of the page | `location`, `percent` |
-| `coordinates` | A rectangle | `x`, `y`, `width`, `height`, `unit` (`px`, `mm`, `cm`, `pt`) |
-| `pattern` | Words matching a regular expression | `pattern` |
+| `area` | A band along one edge of the page | `location` (`top`, `bottom`, `left`, `right`), `percent` |
+| `coordinates` | A rectangle | `x`, `y`, `width`, `height`, `unit` (`px` by default, `mm`, `cm`, `pt`) |
 | `word_pattern` | Single words matching a regular expression | `pattern` |
-| `line_pattern` | Whole text lines matching a regular expression | `pattern` |
+| `pattern` | Words matching a regular expression; a pattern with spaces is searched within lines and masks exactly the words it matches | `pattern` |
+| `line_pattern` | Whole text lines matching a regular expression (anchored: use `.*` to match anywhere) | `pattern` |
 
-Each mask can name a `page`: a number such as `1`, or `"all"`. Without
+`mm`, `cm` and `pt` are converted with the rendering resolution, so a
+coordinates mask in millimeters stays on target when you change `DPI`.
+Patterns are case-sensitive; start them with `(?i)` to ignore case.
+
+### Which page a mask applies to
+
+Every mask can name a `page`: a number such as `1`, or `"all"`. Without
 `page`, the mask applies to every page. :since{v="0.37.0"}
 
 ::doc-note{type="warning"}
-Before 0.37.0, `page` limited only `area` masks. A mask for page 2 now no
-longer hides a change on page 1. Use `"page": "all"` or one mask per page.
+Before 0.37.0, `page` limited only `area` masks. Since 0.37.0 a mask for page
+2 no longer hides a change on page 1. Use `"page": "all"` or one mask per
+page.
 ::
 
 ## Masks are checked before comparing
 
-A misspelled or incomplete mask fails the keyword with a message that names
-the mask and the problem:
+A misspelled or incomplete mask fails the keyword before anything is
+compared, with a message that names the mask and the problem: :since{v="0.37.0"}
 
 ```text
-Invalid mask #1 {"type": "area", "location": "botom"}: location must be one of bottom, left, right, top (did you mean 'bottom'?)
+Invalid mask #1 {"type": "area", "location": "botom", "percent": 10}: location must be one of bottom, left, right, top, got 'botom' (did you mean 'bottom'?)
 ```
 
+The same applies to a missing or invalid mask file and to an invalid entry
+in the `top:10` shorthand. `"type": "coordinate"` is accepted as
+`coordinates`.
+
+## Text patterns need text
+
+Pattern masks find words in the text of the page. PDFs with a text layer
+provide it directly; for images and scanned PDFs DocTest runs OCR, which
+needs Tesseract.
+
 ::doc-note{type="limit"}
-Text pattern masks need text. On images and on PDFs without a text layer,
-DocTest runs OCR first, which needs Tesseract installed.
+A pattern mask is located on the **reference** and covers the same area in
+the candidate. When the candidate's text is wider — `2026-12-05` set in a
+proportional font can be a few pixels wider than `2026-11-30` — the extra
+pixels still differ. Use a coordinates mask for such fields, or a
+monospaced font in the document.
 ::
 
-Install a pinned version with:
-
-::terminal-block
----
-bash: |
-  $ pip install robotframework-doctestlibrary==%%doctest%%
-powershell: |
-  PS> pip install robotframework-doctestlibrary==%%doctest%%
----
+::doc-note{type="limit"}
+On images, OCR can read a label and its value as separate lines, so a
+`line_pattern` such as `Ship date.*` matches only the label. Use
+`word_pattern` or `pattern` for the value.
 ::
+
+## Drawing masks on the page
+
+The [mask editor](/docs/review/mask-editor) of the review dashboard draws
+coordinates, area and pattern masks on a real page, previews what they
+cover, and saves them in the JSON format above.

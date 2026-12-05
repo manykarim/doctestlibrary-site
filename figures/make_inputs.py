@@ -14,6 +14,7 @@ site can publish all of them (see inputs/SOURCES.md):
 """
 
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -48,10 +49,13 @@ def label(ship_date):
     body = font("inter-latin-400-normal.woff2", 24)
     bold = font("inter-latin-600-normal.woff2", 24)
     rows = [("Order", "48213"), ("Ship date", ship_date), ("Weight", "12.4 kg"), ("To", "Example Store, Main Street 1")]
+    mono = font("jetbrains-mono-latin-400-normal.woff2", 24)
     for i, (key, value) in enumerate(rows):
         y = 104 + i * 44
         d.text((32, y), key, font=body, fill=DIM)
-        d.text((190, y), value, font=bold, fill=INK)
+        # The date is set in a monospaced face, so both versions have the same
+        # width and a text pattern mask found on the reference covers both.
+        d.text((190, y), value, font=mono if key == "Ship date" else bold, fill=INK)
     for i in range(48):  # barcode-like bars, identical in both versions
         x = 32 + i * 12
         d.rectangle([x, 300, x + (3 if i % 3 else 6), 350], fill=INK)
@@ -71,12 +75,28 @@ def badge(offset):
 
 
 def status(color):
-    """A status chip whose color changes while its brightness stays the same."""
+    """A status bar whose color changes while its brightness stays the same.
+
+    The bar is a solid, unsmoothed rectangle with no text on it, so every pixel
+    has exactly the same grey value in both versions: only the color check can
+    see the change.
+    """
     img = Image.new("RGB", (480, 200), WHITE)
     d = ImageDraw.Draw(img)
-    d.text((24, 20), "Build status", font=font("inter-latin-600-normal.woff2", 26), fill=INK)
-    d.rounded_rectangle([24, 80, 300, 160], radius=14, fill=color)
-    d.text((52, 98), "DEPLOYED", font=font("space-grotesk-latin-600-normal.woff2", 34), fill=WHITE)
+    d.text((24, 20), "Build status: deployed", font=font("inter-latin-600-normal.woff2", 26), fill=INK)
+    d.rectangle([24, 80, 300, 160], fill=color)
+    return img
+
+
+def datamatrix(text):
+    """A Data Matrix code on a white page, encoded with pylibdmtx."""
+    from pylibdmtx.pylibdmtx import encode
+
+    code = encode(text.encode("ascii"))
+    symbol = Image.frombytes("RGB", (code.width, code.height), code.pixels).resize((code.width * 2, code.height * 2), Image.NEAREST)
+    img = Image.new("RGB", (480, 280), WHITE)
+    ImageDraw.Draw(img).text((24, 20), "Parcel 48213", font=font("inter-latin-600-normal.woff2", 26), fill=INK)
+    img.paste(symbol, (24, 70))
     return img
 
 
@@ -102,6 +122,8 @@ def main(testdata):
     (INPUTS / "label_date_mask.json").write_text(json.dumps(label_date_mask(), indent=2) + "\n", encoding="utf-8", newline="\n")
     badge(0).save(INPUTS / "badge_reference.png")
     badge(3).save(INPUTS / "badge_moved.png")
+    badge(0).crop((240, 120, 430, 210)).save(INPUTS / "paid_stamp.png")
+    datamatrix("DOCTEST-48213").save(INPUTS / "datamatrix.png")
     status(RED).save(INPUTS / "status_red.png")
     status(GREEN).save(INPUTS / "status_green.png")
 
@@ -109,8 +131,13 @@ def main(testdata):
         shutil.copyfile(Path(testdata) / name, INPUTS / name)
     gs = ghostscript()
     for name in ("invoice", "invoice_diff_date_id"):
+        target = INPUTS / (name + ".ps")
         subprocess.run([gs, "-q", "-dBATCH", "-dNOPAUSE", "-dSAFER", "-sDEVICE=ps2write",
-                        f"-sOutputFile={INPUTS / (name + '.ps')}", str(INPUTS / (name + ".pdf"))], check=True)
+                        f"-sOutputFile={target}", str(INPUTS / (name + ".pdf"))], check=True)
+        # ps2write stamps the conversion time; a fixed date keeps the file,
+        # and its hash in the manifest, the same on every run.
+        data = re.sub(rb"%%CreationDate: [^\r\n]*", b"%%CreationDate: D:20260101000000Z", target.read_bytes(), count=1)
+        target.write_bytes(data)
     print(f"Inputs written to {INPUTS}")
 
 

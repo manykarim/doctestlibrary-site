@@ -1,0 +1,2 @@
+# Web examples additionally need Browser library and its browsers.
+robotframework-browser==21.1.0
