@@ -7,3 +7,5 @@
 *.ps binary
 *.woff2 binary
 *.woff binary
+# Figure inputs are hashed in figures/manifest.json: keep their bytes exact.
+figures/inputs/** -text
