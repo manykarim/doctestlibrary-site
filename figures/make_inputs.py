@@ -98,7 +98,8 @@ def main(testdata):
     INPUTS.mkdir(exist_ok=True)
     label("2026-11-30").save(INPUTS / "label_reference.png")
     label("2026-12-05").save(INPUTS / "label_candidate.png")
-    (INPUTS / "label_date_mask.json").write_text(json.dumps(label_date_mask(), indent=2) + "\n", encoding="utf-8")
+    # LF on every OS: the file's hash is recorded in the manifest.
+    (INPUTS / "label_date_mask.json").write_text(json.dumps(label_date_mask(), indent=2) + "\n", encoding="utf-8", newline="\n")
     badge(0).save(INPUTS / "badge_reference.png")
     badge(3).save(INPUTS / "badge_moved.png")
     status(RED).save(INPUTS / "status_red.png")

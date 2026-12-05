@@ -155,7 +155,7 @@ def main(results=HERE / ".work" / "doctest_results"):
         sidecar = json.loads((results / run["sidecar"]).read_text(encoding="utf-8"))
         figures.append(build_figure(definition, run, sidecar, results))
     manifest = {"generated": date.today().isoformat(), "versions": versions, "figures": figures}
-    MANIFEST.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    MANIFEST.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"{len(figures)} figures, DocTest {versions['doctest']} -> {MANIFEST.relative_to(SITE)}")
 
 
