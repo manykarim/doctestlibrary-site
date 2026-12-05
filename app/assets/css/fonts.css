@@ -2,13 +2,17 @@
  * Self-hosted faces, latin subset, from the Fontsource builds of the
  * upstream projects. Licenses (SIL OFL 1.1) sit next to the files and are
  * listed in NOTICE. No font CDN is contacted.
+ *
+ * font-display: optional — a face that is not ready at first paint is not
+ * swapped in later, so text never reflows and the page does not shift
+ * (Lighthouse measured a layout shift of 0.165 with `swap`).
  */
 
 @font-face {
   font-family: 'Space Grotesk';
   font-style: normal;
   font-weight: 600;
-  font-display: swap;
+  font-display: optional;
   src: url('../fonts/space-grotesk-latin-600-normal.woff2') format('woff2');
 }
 
@@ -16,7 +20,7 @@
   font-family: 'Inter';
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: optional;
   src: url('../fonts/inter-latin-400-normal.woff2') format('woff2');
 }
 
@@ -24,7 +28,7 @@
   font-family: 'Inter';
   font-style: normal;
   font-weight: 600;
-  font-display: swap;
+  font-display: optional;
   src: url('../fonts/inter-latin-600-normal.woff2') format('woff2');
 }
 
@@ -32,6 +36,6 @@
   font-family: 'JetBrains Mono';
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: optional;
   src: url('../fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
 }

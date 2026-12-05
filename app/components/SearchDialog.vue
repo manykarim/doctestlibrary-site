@@ -104,6 +104,12 @@ defineExpose({ open })
         </li>
       </ol>
     </dialog>
+    <template #fallback>
+      <!-- Same size as the button, so the header does not move when it appears. -->
+      <span class="search-button search-placeholder" aria-hidden="true">
+        <svg viewBox="0 0 24 24" /><span class="search-label">Search</span><kbd>/</kbd>
+      </span>
+    </template>
   </ClientOnly>
 </template>
 
@@ -147,6 +153,8 @@ defineExpose({ open })
   color: var(--ink);
   font: inherit;
 }
+
+.search-placeholder { visibility: hidden; }
 
 .search-results { list-style: none; margin: var(--space-3) 0 0; padding: 0; }
 
