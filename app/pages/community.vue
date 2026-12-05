@@ -4,7 +4,7 @@ usePageMeta({ title: page.value?.title ?? 'Community', description: page.value?.
 </script>
 
 <template>
-  <article v-if="page">
+  <article v-if="page" data-pagefind-body>
     <p class="eyebrow">
       Community
     </p>

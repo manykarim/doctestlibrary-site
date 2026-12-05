@@ -15,8 +15,8 @@ usePageMeta({ title: doc.value.title, description: doc.value.description })
 </script>
 
 <template>
-  <article v-if="doc" class="doc">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
+  <article v-if="doc" class="doc" data-pagefind-body>
+    <nav class="breadcrumb" aria-label="Breadcrumb" data-pagefind-ignore>
       <ol>
         <li><NuxtLink to="/docs">Guides</NuxtLink></li>
         <li>{{ sectionLabel(doc.section) }}</li>
@@ -30,7 +30,7 @@ usePageMeta({ title: doc.value.title, description: doc.value.description })
         {{ sectionLabel(doc.section) }}
       </p>
       <h1>{{ doc.title }}</h1>
-      <p class="doc-lede">
+      <p class="doc-lede" data-pagefind-meta="summary">
         {{ doc.description }}
       </p>
       <p class="doc-meta">

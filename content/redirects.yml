@@ -1,0 +1,4 @@
+# Old or short paths that send readers to a page's current address.
+# Add an entry whenever a page moves; the build fails if a target is missing.
+docs/masks: docs/concepts/masks
+docs/tolerances: docs/concepts/tolerances

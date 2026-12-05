@@ -16,7 +16,7 @@ usePageMeta({
 </script>
 
 <template>
-  <article v-if="type" class="reference-page">
+  <article v-if="type" class="reference-page" data-pagefind-body>
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <ol>
         <li><NuxtLink to="/keywords">Keywords</NuxtLink></li>

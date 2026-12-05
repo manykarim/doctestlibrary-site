@@ -9,7 +9,7 @@ usePageMeta({ title: release.value.title, description: release.value.description
 </script>
 
 <template>
-  <article v-if="release">
+  <article v-if="release" data-pagefind-body>
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <ol>
         <li><NuxtLink to="/releases">Releases</NuxtLink></li>
