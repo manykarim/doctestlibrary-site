@@ -55,7 +55,8 @@ Do not edit these by hand; they are produced by scripts:
 
 ## Release updates
 
-`.github/workflows/library-release.yml` checks once a day for a new DocTest
+`.github/workflows/library-release.yml` checks once a day (when the
+repository variable `RELEASE_SYNC` is `true`) for a new DocTest
 release that is installable from PyPI and opens a pull request with the new
 keyword reference, release note and a list of guides and figures to review.
 Pull requests opened by the workflow do not trigger the normal checks; the

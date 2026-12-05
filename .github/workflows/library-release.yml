@@ -1,0 +1,179 @@
+name: Library release
+
+# Brings a new DocTest release to the site as a pull request: keyword
+# reference, release notes, archive links, version numbers, and a list of
+# guides and figures to review. Nothing here deploys; a person merges.
+#
+# The site polls; the library repository pushes nothing and stores no token.
+# A release counts only once it is installable from PyPI, because PyPI
+# publishing is a separate, manual step in the library repository.
+#
+# Pull requests opened with GITHUB_TOKEN do not trigger the `site` workflow.
+# This run is their verification: it runs `pnpm verify` and the examples,
+# attaches the generated site, and links the run in the pull request.
+#
+# GitHub disables schedules after 60 days without repository activity; see
+# CONTRIBUTING.md to re-enable. Manual runs always work.
+
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to import (default: the latest GitHub release)'
+        required: false
+      force:
+        description: 'Import even if the version is already documented or a pull request is open'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: library-release
+  cancel-in-progress: false
+
+env:
+  LIBRARY: manykarim/robotframework-doctestlibrary
+
+jobs:
+  check:
+    # Scheduled runs only once the repository variable RELEASE_SYNC is "true";
+    # manual runs always.
+    if: github.event_name == 'workflow_dispatch' || vars.RELEASE_SYNC == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.decide.outputs.version }}
+      previous: ${{ steps.decide.outputs.previous }}
+      needed: ${{ steps.decide.outputs.needed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Is there a release to import?
+        id: decide
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REQUESTED: ${{ inputs.version }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          set -euo pipefail
+          CURRENT="$(cat content/libdoc/LATEST)"
+          if [ -n "${REQUESTED:-}" ]; then TAG="$REQUESTED"; else TAG="$(gh release view --repo "$LIBRARY" --json tagName -q .tagName)"; fi
+          VERSION="${TAG#v}"
+          echo "documented: $CURRENT, release: $VERSION"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "previous=$CURRENT" >> "$GITHUB_OUTPUT"
+          echo "needed=false" >> "$GITHUB_OUTPUT"
+
+          OPEN="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --head "library-release/$VERSION" --json number -q length)"
+          if [ "$OPEN" != "0" ] && [ "${FORCE:-false}" != "true" ]; then
+            echo "::notice::A pull request for $VERSION is already open; nothing changed."
+            exit 0
+          fi
+          NEWER="$(node -e 'const [a,b]=process.argv.slice(1).map(v=>v.split(".").map(Number));console.log((a[0]-b[0]||a[1]-b[1]||a[2]-b[2])>0)' "$VERSION" "$CURRENT")"
+          if [ "$NEWER" != "true" ] && [ "${FORCE:-false}" != "true" ]; then
+            echo "::notice::Up to date: the site documents $CURRENT."
+            exit 0
+          fi
+          if ! curl -sf "https://pypi.org/pypi/robotframework-doctestlibrary/$VERSION/json" > /dev/null; then
+            echo "::notice::$VERSION is not on PyPI yet; a later run imports it."
+            exit 0
+          fi
+          echo "needed=true" >> "$GITHUB_OUTPUT"
+
+  import:
+    needs: check
+    if: needs.check.outputs.needed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+      PREVIOUS: ${{ needs.check.outputs.previous }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: pnpm install --frozen-lockfile
+
+      - name: Keyword reference, release notes, archive links, versions
+        run: |
+          set -euo pipefail
+          PYTHON=python scripts/fetch-libdoc.sh "$VERSION" --latest
+          node scripts/build-releases.mjs
+          node scripts/build-archive.mjs
+          node -e 'const f="content/versions.json";const v=JSON.parse(require("fs").readFileSync(f));v.doctest=process.argv[1];require("fs").writeFileSync(f,JSON.stringify(v,null,2)+"\n")' "$VERSION"
+          sed -i "s/^robotframework-doctestlibrary==.*/robotframework-doctestlibrary==$VERSION/" examples/requirements.txt
+
+      - name: What to review
+        run: |
+          set -euo pipefail
+          node scripts/keyword-diff.mjs "$PREVIOUS" "$VERSION" > "$RUNNER_TEMP/keyword-diff.md"
+          node scripts/review-list.mjs "$VERSION" > "$RUNNER_TEMP/review.md"
+          if [ "$PREVIOUS" != "$VERSION" ]; then rm -f content/libdoc/*-"$PREVIOUS".json; fi
+          cat "$RUNNER_TEMP/keyword-diff.md" "$RUNNER_TEMP/review.md"
+
+      - name: Verify the site
+        run: pnpm verify
+
+      - name: Run the examples against the new release
+        run: |
+          set -euo pipefail
+          sudo apt-get update && sudo apt-get install -y tesseract-ocr ghostscript libzbar0 libdmtx0b
+          python -m pip install -r examples/requirements.txt
+          robot --outputdir "$RUNNER_TEMP/examples" $(ls -d examples/*/ | grep -v -e quickstart -e web)
+
+      - name: Attach the generated site
+        id: artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-${{ env.VERSION }}
+          path: .output/public
+          include-hidden-files: true
+          retention-days: 30
+
+      - name: Open the pull request
+        run: |
+          set -euo pipefail
+          BRANCH="library-release/$VERSION"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -B "$BRANCH"
+          git add content examples/requirements.txt
+          if git diff --cached --quiet; then
+            echo "::notice::Nothing changed; no pull request."
+            exit 0
+          fi
+          git commit -q -m "content: DocTest $VERSION" -m "Imported by .github/workflows/library-release.yml."
+          git push -q --force origin "$BRANCH"
+          RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          {
+            echo "DocTest **$VERSION** is on PyPI. This updates the keyword reference, the release notes, the archive links, the documented version and the examples' DocTest version."
+            echo
+            echo "Verified by [this run]($RUN_URL): \`pnpm verify\` and every example against $VERSION passed. The generated site is attached to the run as \`site-$VERSION\`."
+            echo
+            echo "### Keyword changes since $PREVIOUS"
+            echo
+            cat "$RUNNER_TEMP/keyword-diff.md"
+            echo
+            echo "### Review before merging"
+            echo
+            cat "$RUNNER_TEMP/review.md"
+            echo "- [ ] \`/keywords\` and \`/releases/$VERSION\` read correctly in the attached site"
+          } > "$RUNNER_TEMP/body.md"
+          EXISTING="$(gh pr list --state open --head "$BRANCH" --json number -q '.[0].number')"
+          if [ -n "$EXISTING" ]; then
+            gh pr edit "$EXISTING" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --title "DocTest $VERSION" --body-file "$RUNNER_TEMP/body.md" --head "$BRANCH" --base main
+          fi
