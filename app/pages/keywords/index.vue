@@ -6,8 +6,8 @@ usePageMeta({
 </script>
 
 <template>
-  <main>
+  <div>
     <h1>Keyword reference</h1>
     <p>The keyword reference is being generated.</p>
-  </main>
+  </div>
 </template>

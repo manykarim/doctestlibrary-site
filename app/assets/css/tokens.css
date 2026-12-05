@@ -1,0 +1,107 @@
+/*
+ * Design tokens. Every color on the site is defined here and nowhere else;
+ * test/tokens.test.ts fails on a color literal in any other authored style.
+ *
+ * Light is the default. Dark redefines the same names, once for readers whose
+ * system prefers dark (unless they chose light) and once for an explicit
+ * choice. The --plate-* tokens are the same in both themes: code and terminal
+ * plates are dark everywhere, so the syntax colors are defined once.
+ *
+ * The contrast of every text token on every ground is measured in
+ * test/contrast.test.ts (WCAG 2.2 AA, 4.5:1).
+ */
+
+:root {
+  /* Grounds */
+  --paper: #FAFAF8;        /* page */
+  --chrome: #F0F1F2;       /* rails, table headers, insets */
+  --panel: #FFFFFF;        /* cards, figures */
+  --line: #DCE0E3;
+  --line-strong: #BFC6CC;
+
+  /* Text */
+  --ink: #16191C;
+  --dim: #4F5861;
+  --faint: #646D76;
+
+  /* Accent: actions, links, and the outline of a detected difference */
+  --accent: #5B3CC4;
+  --accent-soft: #EEEAFB;
+  --on-accent: #FFFFFF;
+
+  /* Section: where you are (eyebrows, current navigation item) */
+  --section: #0B7363;
+
+  /* Verdicts */
+  --pass: #17723F;
+  --fail: #B3261E;
+
+  /* Plates: code and terminal, identical in both themes */
+  --plate-bg: #15171B;
+  --plate-chrome: #1C1F24;
+  --plate-line: #2C3038;
+  --plate-ink: #E8EAED;
+  --plate-dim: #99A1AB;
+  --plate-accent: #B9ADFF;
+  --plate-green: #6FD9BE;
+  --plate-red: #FF8A80;
+  --plate-yellow: #F2C66D;
+  --plate-blue: #8CC8FF;
+
+  /* Type */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-text: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* Spacing (4 px base) and shape */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius: 6px;
+  --measure: 70ch;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121418;
+    --chrome: #191C21;
+    --panel: #1E2127;
+    --line: #2A2F37;
+    --line-strong: #3A414B;
+    --ink: #E8EAED;
+    --dim: #A9B1BA;
+    --faint: #8E97A1;
+    --accent: #B2A4FF;
+    --accent-soft: #2A2546;
+    --on-accent: #121418;
+    --section: #43CBB2;
+    --pass: #5BD18B;
+    --fail: #FF8A80;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #121418;
+  --chrome: #191C21;
+  --panel: #1E2127;
+  --line: #2A2F37;
+  --line-strong: #3A414B;
+  --ink: #E8EAED;
+  --dim: #A9B1BA;
+  --faint: #8E97A1;
+  --accent: #B2A4FF;
+  --accent-soft: #2A2546;
+  --on-accent: #121418;
+  --section: #43CBB2;
+  --pass: #5BD18B;
+  --fail: #FF8A80;
+  color-scheme: dark;
+}

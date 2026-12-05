@@ -6,8 +6,8 @@ usePageMeta({
 </script>
 
 <template>
-  <main>
+  <div>
     <h1>DocTest</h1>
     <p>DocTest is a Robot Framework library that compares images, PDFs, print jobs and web pages, and reports what changed.</p>
-  </main>
+  </div>
 </template>

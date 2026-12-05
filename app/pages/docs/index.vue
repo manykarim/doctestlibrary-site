@@ -6,8 +6,8 @@ usePageMeta({
 </script>
 
 <template>
-  <main>
+  <div>
     <h1>Guides</h1>
     <p>The guides are being written.</p>
-  </main>
+  </div>
 </template>

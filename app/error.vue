@@ -11,9 +11,11 @@ if (!notFound.value) {
 
 <template>
   <PreviewNotice v-if="!launched" />
-  <NotFound v-if="notFound" />
-  <main v-else>
-    <h1>Something went wrong</h1>
-    <p>This page could not be shown. <NuxtLink to="/">Go to the home page</NuxtLink>.</p>
-  </main>
+  <NuxtLayout>
+    <NotFound v-if="notFound" />
+    <div v-else>
+      <h1>Something went wrong</h1>
+      <p>This page could not be shown. <NuxtLink to="/">Go to the home page</NuxtLink>.</p>
+    </div>
+  </NuxtLayout>
 </template>

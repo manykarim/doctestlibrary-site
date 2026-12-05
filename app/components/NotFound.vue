@@ -6,7 +6,7 @@ usePageMeta({
 </script>
 
 <template>
-  <main>
+  <div>
     <h1>Page not found</h1>
     <p>
       There is no page at this address. It may have moved, or the link may
@@ -17,5 +17,5 @@ usePageMeta({
       <li><NuxtLink to="/docs">Guides</NuxtLink></li>
       <li><NuxtLink to="/keywords">Keyword reference</NuxtLink></li>
     </ul>
-  </main>
+  </div>
 </template>

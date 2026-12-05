@@ -6,3 +6,28 @@ Written content and figures: Creative Commons Attribution 4.0 International
 (LICENSE-CONTENT).
 
 This product includes material developed by third parties, listed below.
+
+--------------------------------------------------------------------------
+Fonts
+--------------------------------------------------------------------------
+Files:   app/assets/fonts/*.woff2 (latin subsets, Fontsource 5.3.0 builds)
+License: SIL Open Font License 1.1, texts in app/assets/fonts/*-OFL.txt
+
+- Space Grotesk 600 — Copyright 2020 The Space Grotesk Project Authors
+  https://github.com/floriankarsten/space-grotesk
+- Inter 400, 600 — Copyright 2016 The Inter Project Authors
+  https://github.com/rsms/inter
+- JetBrains Mono 400 — Copyright 2020 The JetBrains Mono Project Authors
+  https://github.com/JetBrains/JetBrainsMono
+
+--------------------------------------------------------------------------
+Robot Framework TextMate grammars
+--------------------------------------------------------------------------
+Files:   syntaxes/robotframework.tmLanguage.json
+         syntaxes/robotframework-repl.tmLanguage.json
+Source:  https://github.com/robotcodedev/robotcode/tree/main/syntaxes
+Commit:  recorded in syntaxes/.pinned-commit
+License: Apache License 2.0
+
+Vendored unmodified from the RobotCode project. lib/languages.mjs registers
+them under the fence names `robot` and `robot-repl`.
