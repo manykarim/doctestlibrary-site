@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- Standalone copy of app/components/DocTestMark.vue; colors from tokens.css. -->
+  <style>
+    .back { fill: #F0F1F2; stroke: #BFC6CC; stroke-width: 2; }
+    .front { fill: #FFFFFF; stroke: #16191C; stroke-width: 2; }
+    .text { stroke: #4F5861; stroke-width: 2; stroke-linecap: round; }
+    .region { fill: none; stroke: #5B3CC4; stroke-width: 2.5; }
+    @media (prefers-color-scheme: dark) {
+      .back { fill: #191C21; stroke: #3A414B; }
+      .front { fill: #1E2127; stroke: #E8EAED; }
+      .text { stroke: #A9B1BA; }
+      .region { stroke: #B2A4FF; }
+    }
+  </style>
+  <rect class="back" x="15" y="3" width="26" height="33" rx="3"/>
+  <rect class="front" x="7" y="11" width="26" height="33" rx="3"/>
+  <path class="text" d="M12 19h16M12 25h16M12 31h10M12 37h13"/>
+  <rect class="region" x="9.5" y="27.5" width="16" height="7" rx="1.5"/>
+</svg>

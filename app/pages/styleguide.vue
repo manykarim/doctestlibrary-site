@@ -38,6 +38,24 @@ const colorGroups = groups.filter(g => g.names.length)
     </section>
 
     <section>
+      <h2>Mark</h2>
+      <div class="mark-row">
+        <div class="mark-tile">
+          <DocTestMark :size="96" title="DocTest" />
+        </div>
+        <div class="mark-tile">
+          <DocTestMark :size="48" />
+        </div>
+        <div class="mark-tile">
+          <DocTestMark :size="24" />
+        </div>
+        <div class="mark-tile">
+          <img src="/favicon.svg" width="32" height="32" alt="Favicon">
+        </div>
+      </div>
+    </section>
+
+    <section>
       <h2>Type</h2>
       <p class="type-sample display">
         Space Grotesk — headings, labels, buttons
@@ -89,6 +107,9 @@ const colorGroups = groups.filter(g => g.names.length)
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
 }
+
+.mark-row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: end; }
+.mark-tile { padding: var(--space-4); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
 
 .type-sample.display { font-family: var(--font-display); font-size: 1.6rem; }
 .type-sample.text { font-family: var(--font-text); }
