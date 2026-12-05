@@ -12,6 +12,7 @@
         <NuxtLink to="/community">Community</NuxtLink>
         <a href="https://github.com/manykarim/robotframework-doctestlibrary">GitHub</a>
       </nav>
+      <SearchDialog />
       <ThemeToggle />
     </div>
   </header>

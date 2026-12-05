@@ -20,7 +20,7 @@ usePageMeta({
 </script>
 
 <template>
-  <article v-if="kw" class="reference-page">
+  <article v-if="kw" class="reference-page" data-pagefind-body>
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <ol>
         <li><NuxtLink to="/keywords">Keywords</NuxtLink></li>
@@ -30,14 +30,16 @@ usePageMeta({
         </li>
       </ol>
     </nav>
-    <p class="eyebrow">
+    <p class="eyebrow" data-pagefind-meta="kind">
       {{ kw.library }} keyword<template v-if="index">
         · DocTest {{ index.version }}
       </template>
     </p>
-    <h1>{{ kw.name }}</h1>
+    <h1 data-pagefind-weight="10">
+      {{ kw.name }}
+    </h1>
     <!-- eslint-disable-next-line vue/no-v-html -->
-    <p class="doc-lede" v-html="kw.shortdocHtml" />
+    <p class="doc-lede" data-pagefind-meta="summary" v-html="kw.shortdocHtml" />
     <p class="keyword-meta">
       <span>Library <code>DocTest.{{ kw.library }}</code></span>
       <span v-for="tag in kw.tags" :key="tag" class="keyword-tag">{{ tag }}</span>

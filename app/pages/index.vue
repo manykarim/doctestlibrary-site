@@ -12,7 +12,7 @@ usePageMeta({
 </script>
 
 <template>
-  <ContentRenderer v-if="page" :value="page" class="landing prose-wide" />
+  <ContentRenderer v-if="page" :value="page" class="landing prose-wide" data-pagefind-body />
 </template>
 
 <style scoped>
