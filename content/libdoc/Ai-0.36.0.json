@@ -2,7 +2,7 @@
  "specversion": 4,
  "name": "DocTest.Ai",
  "doc": "<p>Optional LLM-assisted keywords backed by Large Language Models.</p>\n<p>This library is distributed as part of :mod:<span class=\"name\">robotframework-doctestlibrary</span>. The keywords exposed here require the optional <code>[ai]</code> extra to be installed, appropriate API credentials to be configured (for example via <code>.env</code>), and access to a compatible multimodal LLM.</p>\n<p>Keywords provided:</p>\n<ul>\n<li><code>Get Text With LLM</code> – extract text from whole documents or images.</li>\n<li><code>Get Text From Area With LLM</code> – extract text from a defined region.</li>\n<li><code>Chat With Document</code> – run question/answer conversations over one or more attachments.</li>\n<li><code>Image Should Contain</code> – assert whether specified objects are present.</li>\n<li><code>Get Item Count From Image</code> – count occurrences of described objects.</li>\n</ul>\n<p>See the project documentation for configuration guidance and examples.</p>",
- "version": "0.37.0",
+ "version": "0.36.0",
  "type": "LIBRARY",
  "scope": "TEST",
  "docFormat": "HTML",

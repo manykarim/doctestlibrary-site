@@ -1,13 +1,13 @@
 {
  "specversion": 4,
  "name": "DocTest.PdfTest",
- "doc": "<p>Robot Framework library for PDF content and structure comparison.</p>\n<p>Optional initialization arguments:</p>\n<table border=\"1\">\n<tr>\n<th>Argument</th>\n<th>Description</th>\n</tr>\n<tr>\n<td><code>character_replacements</code></td>\n<td>Dict mapping characters to replacements, applied to all text extraction/comparison. Example: <code>{' ': ' '}</code> to normalize non-breaking spaces.</td>\n</tr>\n<tr>\n<td><code>result_json</code></td>\n<td>When <code>True</code>, every comparison writes a JSON sidecar to <code>{OUTPUT_DIR}/doctest_results/</code>. When omitted, the Robot variable <code>${DOCTEST_RESULT_JSON}</code> decides when each comparison runs (off unless it is set to a true value).</td>\n</tr>\n</table>",
- "version": "0.37.0",
+ "doc": "<p>Robot Framework library for PDF content and structure comparison.</p>\n<p>Optional initialization arguments:</p>\n<table border=\"1\">\n<tr>\n<th>Argument</th>\n<th>Description</th>\n</tr>\n<tr>\n<td><code>character_replacements</code></td>\n<td>Dict mapping characters to replacements, applied to all text extraction/comparison. Example: <code>{' ': ' '}</code> to normalize non-breaking spaces.</td>\n</tr>\n</table>",
+ "version": "0.36.0",
  "type": "LIBRARY",
  "scope": "TEST",
  "docFormat": "HTML",
  "source": "DocTest/PdfTest.py",
- "lineno": 117,
+ "lineno": 85,
  "tags": [],
  "inits": [
   {
@@ -64,31 +64,16 @@
      "name": "result_json",
      "doc": "",
      "type": {
-      "name": "Union",
-      "typedoc": null,
-      "nested": [
-       {
-        "name": "bool",
-        "typedoc": "boolean",
-        "nested": [],
-        "union": false,
-        "alias": null
-       },
-       {
-        "name": "None",
-        "typedoc": "None",
-        "nested": [],
-        "union": false,
-        "alias": null
-       }
-      ],
-      "union": true,
+      "name": "bool",
+      "typedoc": "boolean",
+      "nested": [],
+      "union": false,
       "alias": null
      },
-     "defaultValue": "None",
+     "defaultValue": "False",
      "kind": "POSITIONAL_OR_NAMED",
      "required": false,
-     "repr": "result_json: bool | None = None"
+     "repr": "result_json: bool = False"
     },
     {
      "name": "kwargs",
@@ -105,7 +90,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/PdfTest.py",
-   "lineno": 127
+   "lineno": 94
   }
  ],
  "keywords": [
@@ -138,7 +123,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/PdfTest.py",
-   "lineno": 860,
+   "lineno": 778,
    "deprecated": true
   },
   {
@@ -179,7 +164,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/PdfTest.py",
-   "lineno": 200
+   "lineno": 166
   },
   {
    "name": "Compare Pdf Documents With Llm",
@@ -225,7 +210,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/PdfTest.py",
-   "lineno": 1012
+   "lineno": 930
   },
   {
    "name": "Compare Pdf Structure",
@@ -265,7 +250,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/PdfTest.py",
-   "lineno": 720
+   "lineno": 645
   },
   {
    "name": "PDF Should Contain Strings",
@@ -305,7 +290,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/PdfTest.py",
-   "lineno": 896
+   "lineno": 814
   },
   {
    "name": "PDF Should Not Contain Strings",
@@ -345,7 +330,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/PdfTest.py",
-   "lineno": 955
+   "lineno": 873
   },
   {
    "name": "Set Reference Run",
@@ -373,7 +358,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/PdfTest.py",
-   "lineno": 171
+   "lineno": 137
   },
   {
    "name": "Set Result Json",
@@ -401,7 +386,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/PdfTest.py",
-   "lineno": 162
+   "lineno": 128
   }
  ],
  "typedocs": [

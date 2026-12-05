@@ -1,19 +1,19 @@
 {
  "specversion": 4,
  "name": "DocTest.WebVisualTest",
- "doc": "<p>Visual regression testing for web applications with automatic baseline management.</p>\n<p><code>WebVisualTest</code> extends <span class=\"name\">VisualTest</span> with keywords that capture pages and elements through the web automation library your suite already uses — <b>*Browser Library*</b> (Playwright) or <b>*SeleniumLibrary*</b> are auto-detected — and compare them against named baselines.</p>\n<h2 id=\"Requirements\">Requirements</h2>\n<p>The base package is enough: this library adds <b>*no dependencies*</b>. Install one web automation library yourself (or use the <code>[browser]</code> / <code>[selenium]</code> convenience extras) and import it in your suite.</p>\n<h2 id=\"Quickstart\">Quickstart</h2>\n<pre>\n<b>*</b> Settings <b>*</b>\nLibrary    Browser\nLibrary    DocTest.WebVisualTest    result_json=true\n\n<b>*</b> Test Cases <b>*</b>\nCheckout Page Looks Right\n    New Page    <a href=\"https://shop.example.com/checkout\">https://shop.example.com/checkout</a>\n    Compare Page To Baseline       checkout\n    Compare Element To Baseline    id=price-table    checkout-prices\n</pre>\n<h2 id=\"Baseline lifecycle\">Baseline lifecycle</h2>\n<p>Baselines are plain PNG files under <code>baseline_directory</code> (default <code>visual_baselines</code>): the first run stores the capture as the baseline and passes with a warning; later runs compare against it. Update baselines with <code>--variable REFERENCE_RUN:True</code> or by accepting failures in the review dashboard (<code>pip install robotframework-doctestlibrary[dashboard]</code>).</p>\n<h2 id=\"Reliability toolbox\">Reliability toolbox</h2>\n<ul>\n<li><code>ignore_elements=</code> masks dynamic elements by locator at comparison time</li>\n<li><code>retry_timeout</code> recaptures failing comparisons until the page settles</li>\n<li><code>ignore_antialiasing</code> / <code>max_diff_pixels</code> tolerate cross-browser rendering noise; they cannot tell a changed character from that noise, so check values with masks for the dynamic parts and a strict comparison of stable renders</li>\n<li><code>dom_analysis</code> / <code>accept_rendering_only</code> accept style-only changes while recording them for review</li>\n<li><code>split_baselines_by=browser,viewport</code> keeps one baseline per configuration</li>\n<li><code>llm=True</code> (with the <code>[ai]</code> extra) asks a model to judge the difference</li>\n</ul>\n<p>Every <a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a> option (masks, thresholds, move tolerance, <code>name=</code>, …) is accepted by all keywords. Full guide with examples: <a href=\"https://github.com/manykarim/robotframework-doctestlibrary/blob/main/docs/web-visual-testing.md\">https://github.com/manykarim/robotframework-doctestlibrary/blob/main/docs/web-visual-testing.md</a></p>",
- "version": "0.37.0",
+ "doc": "<p>Visual regression testing for web applications with automatic baseline management.</p>\n<p><code>WebVisualTest</code> extends <span class=\"name\">VisualTest</span> with keywords that capture pages and elements through the web automation library your suite already uses — <b>*Browser Library*</b> (Playwright) or <b>*SeleniumLibrary*</b> are auto-detected — and compare them against named baselines.</p>\n<h2 id=\"Requirements\">Requirements</h2>\n<p>The base package is enough: this library adds <b>*no dependencies*</b>. Install one web automation library yourself (or use the <code>[browser]</code> / <code>[selenium]</code> convenience extras) and import it in your suite.</p>\n<h2 id=\"Quickstart\">Quickstart</h2>\n<pre>\n<b>*</b> Settings <b>*</b>\nLibrary    Browser\nLibrary    DocTest.WebVisualTest    result_json=true\n\n<b>*</b> Test Cases <b>*</b>\nCheckout Page Looks Right\n    New Page    <a href=\"https://shop.example.com/checkout\">https://shop.example.com/checkout</a>\n    Compare Page To Baseline       checkout\n    Compare Element To Baseline    id=price-table    checkout-prices\n</pre>\n<h2 id=\"Baseline lifecycle\">Baseline lifecycle</h2>\n<p>Baselines are plain PNG files under <code>baseline_directory</code> (default <code>visual_baselines</code>): the first run stores the capture as the baseline and passes with a warning; later runs compare against it. Update baselines with <code>--variable REFERENCE_RUN:True</code> or by accepting failures in the review dashboard (<code>pip install robotframework-doctestlibrary[dashboard]</code>).</p>\n<h2 id=\"Reliability toolbox\">Reliability toolbox</h2>\n<ul>\n<li><code>ignore_elements=</code> masks dynamic elements by locator at comparison time</li>\n<li><code>retry_timeout</code> recaptures failing comparisons until the page settles</li>\n<li><code>ignore_antialiasing</code> / <code>max_diff_pixels</code> tolerate cross-browser rendering noise</li>\n<li><code>dom_analysis</code> / <code>accept_rendering_only</code> accept style-only changes while recording them for review</li>\n<li><code>split_baselines_by=browser,viewport</code> keeps one baseline per configuration</li>\n<li><code>llm=True</code> (with the <code>[ai]</code> extra) asks a model to judge the difference</li>\n</ul>\n<p>Every <a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a> option (masks, thresholds, move tolerance, <code>name=</code>, …) is accepted by all keywords. Full guide with examples: <a href=\"https://github.com/manykarim/robotframework-doctestlibrary/blob/main/docs/web-visual-testing.md\">https://github.com/manykarim/robotframework-doctestlibrary/blob/main/docs/web-visual-testing.md</a></p>",
+ "version": "0.36.0",
  "type": "LIBRARY",
  "scope": "TEST",
  "docFormat": "HTML",
  "source": "DocTest/WebVisualTest.py",
- "lineno": 48,
+ "lineno": 44,
  "tags": [],
  "inits": [
   {
    "name": "__init__",
-   "doc": "<table border=\"1\">\n<tr>\n<th>Arguments</th>\n<th>Description</th>\n</tr>\n<tr>\n<td><code>baseline_directory</code></td>\n<td>Directory holding the named baselines. Relative paths resolve against <code>${EXECDIR}</code>. Default <code>visual_baselines</code>.</td>\n</tr>\n<tr>\n<td><code>web_library</code></td>\n<td>Force a capture library (<code>Browser</code> or <code>SeleniumLibrary</code>) when both are imported. Auto-detected by default.</td>\n</tr>\n<tr>\n<td><code>retry_timeout</code></td>\n<td>How long to keep recapturing after a failing comparison before giving up (Robot time string). <code>0</code> disables retries. Default <code>3s</code>.</td>\n</tr>\n<tr>\n<td><code>retry_interval</code></td>\n<td>Pause between recapture attempts. Default <code>500ms</code>.</td>\n</tr>\n<tr>\n<td><code>split_baselines_by</code></td>\n<td>Comma-separated configuration keys (<code>browser</code>, <code>viewport</code>) that become baseline path segments — each configuration gets its own baseline, e.g. <code>visual_baselines/chromium/1280x720/home.png</code>.</td>\n</tr>\n<tr>\n<td><code>dom_analysis</code></td>\n<td>Store a semantic DOM snapshot beside each baseline and record whether the DOM changed (<code>identical<span class=\"name\">`/</span><span class=\"name\">changed</span><span class=\"name\">/</span>`missing-baseline</code>) in the sidecar on every comparison. Overridable per keyword call.</td>\n</tr>\n<tr>\n<td><code>accept_rendering_only</code></td>\n<td>With <code>dom_analysis</code>: pass failing visual comparisons whose DOM is unchanged (pure rendering differences) with a warning; the failure stays in the sidecar for dashboard review. Overridable per keyword call.</td>\n</tr>\n<tr>\n<td><code>on_missing_baseline</code></td>\n<td>What a missing baseline does: <code>create</code> stores the capture as the new baseline and passes with a warning, <code>fail</code> fails the keyword and stores nothing (accept the result in the dashboard, or run with <code>${REFERENCE_RUN}</code>, to create it). Without it, <code>${DOCTEST_ON_MISSING_BASELINE}</code> decides, then <code>create</code>. Overridable per keyword call.</td>\n</tr>\n</table>\n<p>All further arguments are passed to <span class=\"name\">VisualTest</span> (threshold, ocr_engine, result_json, …). Without <code>result_json</code>, the Robot variable <code>${DOCTEST_RESULT_JSON}</code> decides whether comparisons write sidecars.</p>",
-   "shortdoc": "| =Arguments= | =Description= | | ``baseline_directory`` | Directory holding the named baselines. Relative paths resolve against ``${EXECDIR}``. Default ``visual_baselines``. | | ``web_library`` | Force a capture library (``Browser`` or ``SeleniumLibrary``) when both are imported. Auto-detected by default. | | ``retry_timeout`` | How long to keep recapturing after a failing comparison before giving up (Robot time string). ``0`` disables retries. Default ``3s``. | | ``retry_interval`` | Pause between recapture attempts. Default ``500ms``. | | ``split_baselines_by`` | Comma-separated configuration keys (``browser``, ``viewport``) that become baseline path segments — each configuration gets its own baseline, e.g. ``visual_baselines/chromium/1280x720/home.png``. | | ``dom_analysis`` | Store a semantic DOM snapshot beside each baseline and record whether the DOM changed (``identical``/``changed``/``missing-baseline``) in the sidecar on every comparison. Overridable per keyword call. | | ``accept_rendering_only`` | With ``dom_analysis``: pass failing visual comparisons whose DOM is unchanged (pure rendering differences) with a warning; the failure stays in the sidecar for dashboard review. Overridable per keyword call. | | ``on_missing_baseline`` | What a missing baseline does: ``create`` stores the capture as the new baseline and passes with a warning, ``fail`` fails the keyword and stores nothing (accept the result in the dashboard, or run with ``${REFERENCE_RUN}``, to create it). Without it, ``${DOCTEST_ON_MISSING_BASELINE}`` decides, then ``create``. Overridable per keyword call. |",
+   "doc": "<table border=\"1\">\n<tr>\n<th>Arguments</th>\n<th>Description</th>\n</tr>\n<tr>\n<td><code>baseline_directory</code></td>\n<td>Directory holding the named baselines. Relative paths resolve against <code>${EXECDIR}</code>. Default <code>visual_baselines</code>.</td>\n</tr>\n<tr>\n<td><code>web_library</code></td>\n<td>Force a capture library (<code>Browser</code> or <code>SeleniumLibrary</code>) when both are imported. Auto-detected by default.</td>\n</tr>\n<tr>\n<td><code>retry_timeout</code></td>\n<td>How long to keep recapturing after a failing comparison before giving up (Robot time string). <code>0</code> disables retries. Default <code>3s</code>.</td>\n</tr>\n<tr>\n<td><code>retry_interval</code></td>\n<td>Pause between recapture attempts. Default <code>500ms</code>.</td>\n</tr>\n<tr>\n<td><code>split_baselines_by</code></td>\n<td>Comma-separated configuration keys (<code>browser</code>, <code>viewport</code>) that become baseline path segments — each configuration gets its own baseline, e.g. <code>visual_baselines/chromium/1280x720/home.png</code>.</td>\n</tr>\n<tr>\n<td><code>dom_analysis</code></td>\n<td>Store a semantic DOM snapshot beside each baseline and record whether the DOM changed (<code>identical<span class=\"name\">`/</span><span class=\"name\">changed</span><span class=\"name\">/</span>`missing-baseline</code>) in the sidecar on every comparison. Overridable per keyword call.</td>\n</tr>\n<tr>\n<td><code>accept_rendering_only</code></td>\n<td>With <code>dom_analysis</code>: pass failing visual comparisons whose DOM is unchanged (pure rendering differences) with a warning; the failure stays in the sidecar for dashboard review. Overridable per keyword call.</td>\n</tr>\n</table>\n<p>All further arguments are passed to <span class=\"name\">VisualTest</span> (threshold, ocr_engine, result_json, …).</p>",
+   "shortdoc": "| =Arguments= | =Description= | | ``baseline_directory`` | Directory holding the named baselines. Relative paths resolve against ``${EXECDIR}``. Default ``visual_baselines``. | | ``web_library`` | Force a capture library (``Browser`` or ``SeleniumLibrary``) when both are imported. Auto-detected by default. | | ``retry_timeout`` | How long to keep recapturing after a failing comparison before giving up (Robot time string). ``0`` disables retries. Default ``3s``. | | ``retry_interval`` | Pause between recapture attempts. Default ``500ms``. | | ``split_baselines_by`` | Comma-separated configuration keys (``browser``, ``viewport``) that become baseline path segments — each configuration gets its own baseline, e.g. ``visual_baselines/chromium/1280x720/home.png``. | | ``dom_analysis`` | Store a semantic DOM snapshot beside each baseline and record whether the DOM changed (``identical``/``changed``/``missing-baseline``) in the sidecar on every comparison. Overridable per keyword call. | | ``accept_rendering_only`` | With ``dom_analysis``: pass failing visual comparisons whose DOM is unchanged (pure rendering differences) with a warning; the failure stays in the sidecar for dashboard review. Overridable per keyword call. |",
    "args": [
     {
      "name": "baseline_directory",
@@ -151,36 +151,6 @@
      "repr": "accept_rendering_only: bool = False"
     },
     {
-     "name": "on_missing_baseline",
-     "doc": "",
-     "type": {
-      "name": "Union",
-      "typedoc": null,
-      "nested": [
-       {
-        "name": "str",
-        "typedoc": "string",
-        "nested": [],
-        "union": false,
-        "alias": null
-       },
-       {
-        "name": "None",
-        "typedoc": "None",
-        "nested": [],
-        "union": false,
-        "alias": null
-       }
-      ],
-      "union": true,
-      "alias": null
-     },
-     "defaultValue": "None",
-     "kind": "POSITIONAL_OR_NAMED",
-     "required": false,
-     "repr": "on_missing_baseline: str | None = None"
-    },
-    {
      "name": "kwargs",
      "doc": "",
      "type": null,
@@ -195,7 +165,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/WebVisualTest.py",
-   "lineno": 99
+   "lineno": 93
   }
  ],
  "keywords": [
@@ -258,11 +228,11 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/WebVisualTest.py",
-   "lineno": 185
+   "lineno": 169
   },
   {
    "name": "Compare Images",
-   "doc": "<p>Compares the documents/images <code>reference_image</code> and <code>test_image</code>.</p>\n<p>Result is passed if no visual differences are detected.</p>\n<table border=\"1\">\n<tr>\n<th>Arguments</th>\n<th>Description</th>\n</tr>\n<tr>\n<td><code>reference_image</code></td>\n<td>Path or URL of the Reference Image/Document, your expected result. May be .pdf, .ps, .pcl or image files</td>\n</tr>\n<tr>\n<td><code>candidate_image</code></td>\n<td>Path or URL of the Candidate Image/Document, that's the one you want to test. May be .pdf, .ps, .pcl or image files</td>\n</tr>\n<tr>\n<td><code>placeholder_file</code></td>\n<td>Path to a <code>.json</code> which defines areas that shall be ignored for comparison. Those parts will be replaced with solid placeholders</td>\n</tr>\n<tr>\n<td><code>mask</code></td>\n<td>Same purpose as <code>placeholder_file</code> but instead of a file path, this is either <code>json</code> , a <code>dict</code> , a <code>list</code>, a <code>string</code> (<code>top:10;bottom:10</code>) or the path of a <code>.json</code> mask file. Combined with <code>placeholder_file</code>, both apply. A mask with <code>page</code> applies to that page only, for every mask type. Invalid masks fail the keyword with a message naming the mask and the problem.</td>\n</tr>\n<tr>\n<td><code>check_text_content</code></td>\n<td>In case of visual differences: Is it acceptable, if only the text content in the different areas is equal</td>\n</tr>\n<tr>\n<td><code>move_tolerance</code></td>\n<td>In case of visual differences: accept them when every changed region is content moved by at most <code>move_tolerance</code> pixels (to the nearest whole pixel). The content at the found offset must reproduce the changed pixels, so changed text, added or removed marks, recolouring and thicker lines still fail. Objects moving over a textured background or over static content are not recognised as moved.</td>\n</tr>\n<tr>\n<td><code>movement_detection</code></td>\n<td>Override movement detection method for this comparison. Options: <code>template</code>, <code>orb</code>, <code>sift</code>, <code>text</code>. Defaults to the library-level setting.</td>\n</tr>\n<tr>\n<td><code>contains_barcodes</code></td>\n<td>Shall the image be scanned for barcodes and shall their content be checked (currently only data matrices are supported)</td>\n</tr>\n<tr>\n<td><code>get_pdf_content</code></td>\n<td>Only relevant in case of using <code>move_tolerance</code> and <code>check_text_content</code>: Shall the PDF Content like Texts and Boxes be used for calculations</td>\n</tr>\n<tr>\n<td><code>force_ocr</code></td>\n<td>Always use OCR to find Texts in Images, even for PDF Documents</td>\n</tr>\n<tr>\n<td><code>DPI</code></td>\n<td>Resolution in which documents are rendered before comparison</td>\n</tr>\n<tr>\n<td><code>watermark_file</code></td>\n<td>Path to an image/document, a folder containing multiple images, or a list of paths. They shall only contain a <span class=\"name\">`</span>solid black`` area of the parts that shall be ignored for visual comparisons</td>\n</tr>\n<tr>\n<td><code>ignore_watermarks</code></td>\n<td>Ignores a very special watermark in the middle of the document</td>\n</tr>\n<tr>\n<td><code>ocr_engine</code></td>\n<td>Use <code>tesseract</code> or <code>east</code> for Text Detection and OCR</td>\n</tr>\n<tr>\n<td><code>resize_candidate</code></td>\n<td>Allow visual comparison, even of documents have different sizes</td>\n</tr>\n<tr>\n<td><code>blur</code></td>\n<td>Blur the image before comparison to reduce visual difference caused by noise</td>\n</tr>\n<tr>\n<td><code>threshold</code></td>\n<td>Threshold for visual comparison between 0.0000 and 1.0000 . Default is 0.0000. Higher values mean more tolerance for visual differences.</td>\n</tr>\n<tr>\n<td><code>block_based_ssim</code></td>\n<td>Uses additional block based block-based comparison, to catch differences in smaller areas. Makes only sense, for <code>threshold</code> &gt; 0 . Default is <span class=\"name\">False</span></td>\n</tr>\n<tr>\n<td><code>max_diff_pixels</code></td>\n<td>Pass even if structural comparison fails, as long as at most this many pixels differ (see <code>pixel_intensity_threshold</code>). Tolerates cross-OS anti-aliasing noise without raising <code>threshold</code>. A changed character can stay within the budget, and pixels changing by at most <code>pixel_intensity_threshold</code> (default 20) never count, so use masks and a strict comparison for values.</td>\n</tr>\n<tr>\n<td><code>max_diff_ratio</code></td>\n<td>Like <code>max_diff_pixels</code> but as a fraction of all pixels (e.g. <code>0.001</code> = 0.1%). When both are given, both must hold.</td>\n</tr>\n<tr>\n<td><code>pixel_intensity_threshold</code></td>\n<td>Minimum grayscale difference (0-255) for a pixel to count towards the budget. Default <code>20</code>.</td>\n</tr>\n<tr>\n<td><code>check_color</code></td>\n<td>Fail when colours change at the same brightness, which the grayscale comparison cannot see (red replaced by a green of equal grey value). Checked after every tolerance: pixel budgets, <code>ignore_antialiasing</code> and <code>move_tolerance</code> cannot accept such a change. Defaults to the library setting (<code>True</code>). Skipped with watermark handling and when <code>check_text_content</code> accepted the page. Thin (1-2 px) coloured lines are not detected.</td>\n</tr>\n<tr>\n<td><code>color_threshold</code></td>\n<td>Share of a page (0 to 1) whose colour may change at the same brightness before the page fails. Defaults to <code>threshold</code>, so the default comparison is strict and a suite that accepts differences with <code>threshold</code> accepts colour changes of the same share.</td>\n</tr>\n<tr>\n<td><code>ignore_antialiasing</code></td>\n<td>Exclude differing pixels that lie on a rendering edge in both images (cross-browser/cross-OS anti-aliasing noise) from failure decisions and pixel budgets. Without an explicit budget, all remaining pixels must be anti-aliasing. A changed character's pixels are glyph edges in both images, so such a change can pass: it cannot be told apart from font-rendering noise.</td>\n</tr>\n<tr>\n<td><code>block_size</code></td>\n<td>Size of the blocks for block-based comparison. Default is 32. Only relevant for <code>block_based_ssim</code></td>\n</tr>\n<tr>\n<td><code>llm</code> / <code>llm_enabled</code></td>\n<td>When <code>${True}</code>, summarise differences and forward them to the configured LLM. Default <code>${False}</code>.</td>\n</tr>\n<tr>\n<td><code>llm_override</code></td>\n<td>Allow an approving LLM verdict to override SSIM/structural failures. Default <code>${False}</code>.</td>\n</tr>\n<tr>\n<td><code>llm_prompt</code> / <code>llm_visual_prompt</code></td>\n<td>Custom per-call LLM prompt. Default <code>None</code> uses the library default.</td>\n</tr>\n<tr>\n<td><code>**kwargs</code></td>\n<td>Everything else</td>\n</tr>\n</table>\n<p>Examples:</p>\n<pre>\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf                                  #Performs a pixel comparison of both files\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf (not existing)    candidate.pdf                  #Will always return passed and save the candidate.pdf as reference.pdf\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   placeholder_file=mask.json     #Performs a pixel comparison of both files and excludes some areas defined in mask.json\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   contains_barcodes=${true}      #Identified barcodes in documents and excludes those areas from visual comparison. The barcode data will be checked instead\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   check_text_content${true}      #In case of visual differences, the text content in the affected areas will be identified using OCR. If text content it equal, the test is considered passed\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   move_tolerance=10              #In case of visual differences, it is checked if difference is caused only by moved areas. If the move distance is within 10 pixels the test is considered as passed. Else it is failed\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   move_tolerance=20   movement_detection=text   #Use text-based movement detection (PDF/OCR) instead of image feature matching\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   check_text_content=${true}   get_pdf_content=${true}   #In case of visual differences, the text content in the affected areas will be read directly from  PDF (not OCR). If text content it equal, the test is considered passed\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   watermark_file=watermark.pdf     #Provides a watermark file as an argument. In case of visual differences, watermark content will be subtracted\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   watermark_file=${CURDIR}${/}watermarks     #Provides a watermark folder as an argument. In case of visual differences, all watermarks in folder will be subtracted\n@{watermarks}    Create List    watermark1.pdf    watermark2.pdf\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   watermark_file=${watermarks}     #Provides a list of watermark files. Individual files will be checked first, then combined if individual files don't cover all differences\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   move_tolerance=10   get_pdf_content=${true}   #In case of visual differences, it is checked if difference is caused only by moved areas. Move distance is identified directly from PDF data. If the move distance is within 10 pixels the test is considered as passed. Else it is failed\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   llm=${True}   llm_prompt=Please output JSON decision | Summarise differences and ask the configured LLM to decide whether the mismatch may pass\n</pre>\n<p>Special Examples with <code>mask</code>:</p>\n<pre>\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   mask={\"page\": \"all\", \"type\": \"coordinates\", \"x\": 0, \"y\": 0, \"width\": 100, \"height\": 100}     #Excludes a rectangle from comparison\n</pre>\n<pre>\n${top_mask}    Create Dictionary    page=1    type=area    location=top    percent=10\n${bottom_mask}    Create Dictionary    page=all    type=area    location=bottom    percent=10\n${masks}    Create List    ${top_mask}    ${bottom_mask}\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>     reference.pdf    candidate.pdf    mask=${masks}      #Excludes an area and a rectangle from comparison\n</pre>\n<pre>\n${mask}    Create Dictionary    page=1    type=coordinates    x=0    y=0    width=100    height=100\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>    reference.pdf    candidate.pdf    mask=${mask}    #Excludes a rectangle from comparison\n</pre>\n<pre>\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>    reference.pdf    candidate.pdf    mask=top:10;bottom:10   #Excludes two areas top and bottom with 10% from comparison\n</pre>",
+   "doc": "<p>Compares the documents/images <code>reference_image</code> and <code>test_image</code>.</p>\n<p>Result is passed if no visual differences are detected.</p>\n<table border=\"1\">\n<tr>\n<th>Arguments</th>\n<th>Description</th>\n</tr>\n<tr>\n<td><code>reference_image</code></td>\n<td>Path or URL of the Reference Image/Document, your expected result. May be .pdf, .ps, .pcl or image files</td>\n</tr>\n<tr>\n<td><code>candidate_image</code></td>\n<td>Path or URL of the Candidate Image/Document, that's the one you want to test. May be .pdf, .ps, .pcl or image files</td>\n</tr>\n<tr>\n<td><code>placeholder_file</code></td>\n<td>Path to a <code>.json</code> which defines areas that shall be ignored for comparison. Those parts will be replaced with solid placeholders</td>\n</tr>\n<tr>\n<td><code>mask</code></td>\n<td>Same purpose as <code>placeholder_file</code> but instead of a file path, this is either <code>json</code> , a <code>dict</code> , a <code>list</code> or a <code>string</code> which defines the areas to be ignored</td>\n</tr>\n<tr>\n<td><code>check_text_content</code></td>\n<td>In case of visual differences: Is it acceptable, if only the text content in the different areas is equal</td>\n</tr>\n<tr>\n<td><code>move_tolerance</code></td>\n<td>In case of visual differences: Is is acceptable, if only parts in the different areas are moved by <code>move_tolerance</code> pixels</td>\n</tr>\n<tr>\n<td><code>movement_detection</code></td>\n<td>Override movement detection method for this comparison. Options: <code>template</code>, <code>orb</code>, <code>sift</code>, <code>text</code>. Defaults to the library-level setting.</td>\n</tr>\n<tr>\n<td><code>contains_barcodes</code></td>\n<td>Shall the image be scanned for barcodes and shall their content be checked (currently only data matrices are supported)</td>\n</tr>\n<tr>\n<td><code>get_pdf_content</code></td>\n<td>Only relevant in case of using <code>move_tolerance</code> and <code>check_text_content</code>: Shall the PDF Content like Texts and Boxes be used for calculations</td>\n</tr>\n<tr>\n<td><code>force_ocr</code></td>\n<td>Always use OCR to find Texts in Images, even for PDF Documents</td>\n</tr>\n<tr>\n<td><code>DPI</code></td>\n<td>Resolution in which documents are rendered before comparison</td>\n</tr>\n<tr>\n<td><code>watermark_file</code></td>\n<td>Path to an image/document, a folder containing multiple images, or a list of paths. They shall only contain a <span class=\"name\">`</span>solid black`` area of the parts that shall be ignored for visual comparisons</td>\n</tr>\n<tr>\n<td><code>ignore_watermarks</code></td>\n<td>Ignores a very special watermark in the middle of the document</td>\n</tr>\n<tr>\n<td><code>ocr_engine</code></td>\n<td>Use <code>tesseract</code> or <code>east</code> for Text Detection and OCR</td>\n</tr>\n<tr>\n<td><code>resize_candidate</code></td>\n<td>Allow visual comparison, even of documents have different sizes</td>\n</tr>\n<tr>\n<td><code>blur</code></td>\n<td>Blur the image before comparison to reduce visual difference caused by noise</td>\n</tr>\n<tr>\n<td><code>threshold</code></td>\n<td>Threshold for visual comparison between 0.0000 and 1.0000 . Default is 0.0000. Higher values mean more tolerance for visual differences.</td>\n</tr>\n<tr>\n<td><code>block_based_ssim</code></td>\n<td>Uses additional block based block-based comparison, to catch differences in smaller areas. Makes only sense, for <code>threshold</code> &gt; 0 . Default is <span class=\"name\">False</span></td>\n</tr>\n<tr>\n<td><code>max_diff_pixels</code></td>\n<td>Pass even if structural comparison fails, as long as at most this many pixels differ (see <code>pixel_intensity_threshold</code>). Tolerates cross-OS anti-aliasing noise without raising <code>threshold</code>.</td>\n</tr>\n<tr>\n<td><code>max_diff_ratio</code></td>\n<td>Like <code>max_diff_pixels</code> but as a fraction of all pixels (e.g. <code>0.001</code> = 0.1%). When both are given, both must hold.</td>\n</tr>\n<tr>\n<td><code>pixel_intensity_threshold</code></td>\n<td>Minimum grayscale difference (0-255) for a pixel to count towards the budget. Default <code>20</code>.</td>\n</tr>\n<tr>\n<td><code>ignore_antialiasing</code></td>\n<td>Exclude differing pixels that lie on a rendering edge in both images (cross-browser/cross-OS anti-aliasing noise) from failure decisions and pixel budgets. Without an explicit budget, all remaining pixels must be anti-aliasing.</td>\n</tr>\n<tr>\n<td><code>block_size</code></td>\n<td>Size of the blocks for block-based comparison. Default is 32. Only relevant for <code>block_based_ssim</code></td>\n</tr>\n<tr>\n<td><code>llm</code> / <code>llm_enabled</code></td>\n<td>When <code>${True}</code>, summarise differences and forward them to the configured LLM. Default <code>${False}</code>.</td>\n</tr>\n<tr>\n<td><code>llm_override</code></td>\n<td>Allow an approving LLM verdict to override SSIM/structural failures. Default <code>${False}</code>.</td>\n</tr>\n<tr>\n<td><code>llm_prompt</code> / <code>llm_visual_prompt</code></td>\n<td>Custom per-call LLM prompt. Default <code>None</code> uses the library default.</td>\n</tr>\n<tr>\n<td><code>**kwargs</code></td>\n<td>Everything else</td>\n</tr>\n</table>\n<p>Examples:</p>\n<pre>\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf                                  #Performs a pixel comparison of both files\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf (not existing)    candidate.pdf                  #Will always return passed and save the candidate.pdf as reference.pdf\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   placeholder_file=mask.json     #Performs a pixel comparison of both files and excludes some areas defined in mask.json\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   contains_barcodes=${true}      #Identified barcodes in documents and excludes those areas from visual comparison. The barcode data will be checked instead\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   check_text_content${true}      #In case of visual differences, the text content in the affected areas will be identified using OCR. If text content it equal, the test is considered passed\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   move_tolerance=10              #In case of visual differences, it is checked if difference is caused only by moved areas. If the move distance is within 10 pixels the test is considered as passed. Else it is failed\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   move_tolerance=20   movement_detection=text   #Use text-based movement detection (PDF/OCR) instead of image feature matching\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   check_text_content=${true}   get_pdf_content=${true}   #In case of visual differences, the text content in the affected areas will be read directly from  PDF (not OCR). If text content it equal, the test is considered passed\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   watermark_file=watermark.pdf     #Provides a watermark file as an argument. In case of visual differences, watermark content will be subtracted\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   watermark_file=${CURDIR}${/}watermarks     #Provides a watermark folder as an argument. In case of visual differences, all watermarks in folder will be subtracted\n@{watermarks}    Create List    watermark1.pdf    watermark2.pdf\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   watermark_file=${watermarks}     #Provides a list of watermark files. Individual files will be checked first, then combined if individual files don't cover all differences\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   move_tolerance=10   get_pdf_content=${true}   #In case of visual differences, it is checked if difference is caused only by moved areas. Move distance is identified directly from PDF data. If the move distance is within 10 pixels the test is considered as passed. Else it is failed\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   llm=${True}   llm_prompt=Please output JSON decision | Summarise differences and ask the configured LLM to decide whether the mismatch may pass\n</pre>\n<p>Special Examples with <code>mask</code>:</p>\n<pre>\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>   reference.pdf   candidate.pdf   mask={\"page\": \"all\", type: \"coordinate\", \"x\": 0, \"y\": 0, \"width\": 100, \"height\": 100}     #Excludes a rectangle from comparison\n</pre>\n<pre>\n${top_mask}    Create Dictionary    page=1    type=area    location=top    percent=10\n${bottom_mask}    Create Dictionary    page=all    type=area    location=bottom    percent=10\n${masks}    Create List    ${top_mask}    ${bottom_mask}\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>     reference.pdf    candidate.pdf    mask=${masks}      #Excludes an area and a rectangle from comparison\n</pre>\n<pre>\n${mask}    Create Dictionary    page=1    type=coordinate    x=0    y=0    width=100    height=100\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>    reference.pdf    candidate.pdf    mask=${mask}    #Excludes a rectangle from comparison\n</pre>\n<pre>\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>    reference.pdf    candidate.pdf    mask=top:10;bottom:10   #Excludes two areas top and bottom with 10% from comparison\n</pre>",
    "shortdoc": "Compares the documents/images ``reference_image`` and ``test_image``.",
    "args": [
     {
@@ -647,66 +617,6 @@
      "repr": "block_size: int = 32"
     },
     {
-     "name": "check_color",
-     "doc": "",
-     "type": {
-      "name": "Union",
-      "typedoc": null,
-      "nested": [
-       {
-        "name": "bool",
-        "typedoc": "boolean",
-        "nested": [],
-        "union": false,
-        "alias": null
-       },
-       {
-        "name": "None",
-        "typedoc": "None",
-        "nested": [],
-        "union": false,
-        "alias": null
-       }
-      ],
-      "union": true,
-      "alias": null
-     },
-     "defaultValue": "None",
-     "kind": "POSITIONAL_OR_NAMED",
-     "required": false,
-     "repr": "check_color: bool | None = None"
-    },
-    {
-     "name": "color_threshold",
-     "doc": "",
-     "type": {
-      "name": "Union",
-      "typedoc": null,
-      "nested": [
-       {
-        "name": "float",
-        "typedoc": "float",
-        "nested": [],
-        "union": false,
-        "alias": null
-       },
-       {
-        "name": "None",
-        "typedoc": "None",
-        "nested": [],
-        "union": false,
-        "alias": null
-       }
-      ],
-      "union": true,
-      "alias": null
-     },
-     "defaultValue": "None",
-     "kind": "POSITIONAL_OR_NAMED",
-     "required": false,
-     "repr": "color_threshold: float | None = None"
-    },
-    {
      "name": "kwargs",
      "doc": "",
      "type": null,
@@ -721,7 +631,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/VisualTest.py",
-   "lineno": 308
+   "lineno": 276
   },
   {
    "name": "Compare Images With Llm",
@@ -767,11 +677,11 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/VisualTest.py",
-   "lineno": 1343
+   "lineno": 1225
   },
   {
    "name": "Compare Page To Baseline",
-   "doc": "<p>Captures the current page and compares it against baseline <code>name</code>.</p>\n<p>With Browser Library the capture is a full-page, CSS-pixel screenshot (animation-free); pass <code>full_page=False</code> for the visible viewport. SeleniumLibrary supports viewport captures only (<code>full_page=False</code>).</p>\n<p>If the baseline does not exist yet, the capture becomes the baseline and the keyword passes with a warning, or the keyword fails with <code>on_missing_baseline=fail</code>. When <code>${REFERENCE_RUN}</code> is truthy the capture overwrites or creates the baseline. On failure the page is recaptured and recompared until <code>retry_timeout</code> expires; with sidecars enabled only the final attempt's result is kept and logged.</p>\n<table border=\"1\">\n<tr>\n<th>Arguments</th>\n<th>Description</th>\n</tr>\n<tr>\n<td><code>name</code></td>\n<td>Baseline name → <code>{baseline_directory}/{name}.png</code>.</td>\n</tr>\n<tr>\n<td><code>full_page</code></td>\n<td>Capture the full scrollable page instead of the viewport. Default <code>True</code> (Browser Library only).</td>\n</tr>\n<tr>\n<td><code>ignore_elements</code></td>\n<td>Locator(s) whose live bounding boxes are ignored: a single locator, a <span class=\"name\">`;</span>`-separated string, or a list. Masks are applied at comparison time — baselines stay clean.</td>\n</tr>\n<tr>\n<td><code>on_missing_baseline</code></td>\n<td><code>create</code> or <code>fail</code>; overrides the library setting for this call.</td>\n</tr>\n<tr>\n<td><code>**kwargs</code></td>\n<td>Any <a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a> option (<code>placeholder_file</code>, <code>mask</code>, <code>threshold</code>, <code>move_tolerance</code>, …).</td>\n</tr>\n</table>\n<p>Examples:</p>\n<pre>\n<a href=\"#Compare%20Page%20To%20Baseline\" title=\"&quot;Compare Page To Baseline&quot; keyword\" class=\"name\">Compare Page To Baseline</a>    checkout\n<a href=\"#Compare%20Page%20To%20Baseline\" title=\"&quot;Compare Page To Baseline&quot; keyword\" class=\"name\">Compare Page To Baseline</a>    home    full_page=False    threshold=0.05\n<a href=\"#Compare%20Page%20To%20Baseline\" title=\"&quot;Compare Page To Baseline&quot; keyword\" class=\"name\">Compare Page To Baseline</a>    news    ignore_elements=id=clock;css=.ad-banner\n</pre>",
+   "doc": "<p>Captures the current page and compares it against baseline <code>name</code>.</p>\n<p>With Browser Library the capture is a full-page, CSS-pixel screenshot (animation-free); pass <code>full_page=False</code> for the visible viewport. SeleniumLibrary supports viewport captures only (<code>full_page=False</code>).</p>\n<p>If the baseline does not exist yet, the capture becomes the baseline and the keyword passes with a warning. When <code>${REFERENCE_RUN}</code> is truthy the capture overwrites the baseline. On failure the page is recaptured and recompared until <code>retry_timeout</code> expires.</p>\n<table border=\"1\">\n<tr>\n<th>Arguments</th>\n<th>Description</th>\n</tr>\n<tr>\n<td><code>name</code></td>\n<td>Baseline name → <code>{baseline_directory}/{name}.png</code>.</td>\n</tr>\n<tr>\n<td><code>full_page</code></td>\n<td>Capture the full scrollable page instead of the viewport. Default <code>True</code> (Browser Library only).</td>\n</tr>\n<tr>\n<td><code>ignore_elements</code></td>\n<td>Locator(s) whose live bounding boxes are ignored: a single locator, a <span class=\"name\">`;</span>`-separated string, or a list. Masks are applied at comparison time — baselines stay clean.</td>\n</tr>\n<tr>\n<td><code>**kwargs</code></td>\n<td>Any <a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a> option (<code>placeholder_file</code>, <code>mask</code>, <code>threshold</code>, <code>move_tolerance</code>, …).</td>\n</tr>\n</table>\n<p>Examples:</p>\n<pre>\n<a href=\"#Compare%20Page%20To%20Baseline\" title=\"&quot;Compare Page To Baseline&quot; keyword\" class=\"name\">Compare Page To Baseline</a>    checkout\n<a href=\"#Compare%20Page%20To%20Baseline\" title=\"&quot;Compare Page To Baseline&quot; keyword\" class=\"name\">Compare Page To Baseline</a>    home    full_page=False    threshold=0.05\n<a href=\"#Compare%20Page%20To%20Baseline\" title=\"&quot;Compare Page To Baseline&quot; keyword\" class=\"name\">Compare Page To Baseline</a>    news    ignore_elements=id=clock;css=.ad-banner\n</pre>",
    "shortdoc": "Captures the current page and compares it against baseline ``name``.",
    "args": [
     {
@@ -819,7 +729,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/WebVisualTest.py",
-   "lineno": 150
+   "lineno": 138
   },
   {
    "name": "Get Barcodes",
@@ -907,7 +817,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/VisualTest.py",
-   "lineno": 2194
+   "lineno": 2071
   },
   {
    "name": "Get Barcodes From Document",
@@ -995,7 +905,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/VisualTest.py",
-   "lineno": 2235
+   "lineno": 2112
   },
   {
    "name": "Get Text",
@@ -1083,7 +993,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/VisualTest.py",
-   "lineno": 1981
+   "lineno": 1858
   },
   {
    "name": "Get Text From Area",
@@ -1208,7 +1118,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/VisualTest.py",
-   "lineno": 1904
+   "lineno": 1781
   },
   {
    "name": "Get Text From Document",
@@ -1296,7 +1206,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/VisualTest.py",
-   "lineno": 1957
+   "lineno": 1834
   },
   {
    "name": "Image Should Contain Template",
@@ -1474,7 +1384,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/VisualTest.py",
-   "lineno": 2267
+   "lineno": 2144
   },
   {
    "name": "Set Baseline Directory",
@@ -1502,7 +1412,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/WebVisualTest.py",
-   "lineno": 210
+   "lineno": 193
   },
   {
    "name": "Set Character Replacements",
@@ -1567,7 +1477,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/VisualTest.py",
-   "lineno": 2160
+   "lineno": 2037
   },
   {
    "name": "Set Dpi",
@@ -1595,7 +1505,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/VisualTest.py",
-   "lineno": 2036
+   "lineno": 1913
   },
   {
    "name": "Set Embed Screenshots",
@@ -1623,7 +1533,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/VisualTest.py",
-   "lineno": 2075
+   "lineno": 1952
   },
   {
    "name": "Set Force Ocr",
@@ -1651,11 +1561,11 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/VisualTest.py",
-   "lineno": 2144
+   "lineno": 2021
   },
   {
    "name": "Set Movement Detection",
-   "doc": "<p>Set the default movement detection method for subsequent comparisons.</p>\n<table border=\"1\">\n<tr>\n<th>Arguments</th>\n<th>Description</th>\n</tr>\n<tr>\n<td><code>movement_detection</code></td>\n<td>One of <code>template</code>, <code>orb</code>, <code>sift</code>, <code>text</code>.</td>\n</tr>\n</table>\n<p>Examples:</p>\n<table border=\"1\">\n<tr>\n<td><a href=\"#Set%20Movement%20Detection\" title=\"&quot;Set Movement Detection&quot; keyword\" class=\"name\">Set Movement Detection</a>    text    # Switch to text-based movement detection</td>\n</tr>\n<tr>\n<td><a href=\"#Set%20Movement%20Detection\" title=\"&quot;Set Movement Detection&quot; keyword\" class=\"name\">Set Movement Detection</a>    template    # Image-based check (orb and sift are deprecated for movement)</td>\n</tr>\n</table>",
+   "doc": "<p>Set the default movement detection method for subsequent comparisons.</p>\n<table border=\"1\">\n<tr>\n<th>Arguments</th>\n<th>Description</th>\n</tr>\n<tr>\n<td><code>movement_detection</code></td>\n<td>One of <code>template</code>, <code>orb</code>, <code>sift</code>, <code>text</code>.</td>\n</tr>\n</table>\n<p>Examples:</p>\n<table border=\"1\">\n<tr>\n<td><a href=\"#Set%20Movement%20Detection\" title=\"&quot;Set Movement Detection&quot; keyword\" class=\"name\">Set Movement Detection</a>    text    # Switch to text-based movement detection</td>\n</tr>\n<tr>\n<td><a href=\"#Set%20Movement%20Detection\" title=\"&quot;Set Movement Detection&quot; keyword\" class=\"name\">Set Movement Detection</a>    orb     # Revert to ORB feature matching</td>\n</tr>\n</table>",
    "shortdoc": "Set the default movement detection method for subsequent comparisons.",
    "args": [
     {
@@ -1679,7 +1589,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/VisualTest.py",
-   "lineno": 1881
+   "lineno": 1759
   },
   {
    "name": "Set Ocr Engine",
@@ -1722,7 +1632,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/VisualTest.py",
-   "lineno": 2022
+   "lineno": 1899
   },
   {
    "name": "Set Reference Run",
@@ -1750,11 +1660,11 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/VisualTest.py",
-   "lineno": 2129
+   "lineno": 2006
   },
   {
    "name": "Set Result Json",
-   "doc": "<p>Set whether comparisons write machine-readable JSON sidecar results.</p>\n<table border=\"1\">\n<tr>\n<th>Arguments</th>\n<th>Description</th>\n</tr>\n<tr>\n<td><code>result_json</code></td>\n<td>When <code>True</code>, every comparison writes a JSON sidecar to <code>{OUTPUT_DIR}/doctest_results/</code> and logs a <code>DOCTEST_RESULT:</code> message. An explicit value wins over <code>${DOCTEST_RESULT_JSON}</code>.</td>\n</tr>\n</table>\n<p>Examples:</p>\n<pre>\n<a href=\"#Set%20Result%20Json\" title=\"&quot;Set Result Json&quot; keyword\" class=\"name\">Set Result Json</a>    ${True}\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>    reference.png    candidate.png\n</pre>",
+   "doc": "<p>Set whether comparisons write machine-readable JSON sidecar results.</p>\n<table border=\"1\">\n<tr>\n<th>Arguments</th>\n<th>Description</th>\n</tr>\n<tr>\n<td><code>result_json</code></td>\n<td>When <code>True</code>, every comparison writes a JSON sidecar to <code>{OUTPUT_DIR}/doctest_results/</code> and logs a <code>DOCTEST_RESULT:</code> message.</td>\n</tr>\n</table>\n<p>Examples:</p>\n<pre>\n<a href=\"#Set%20Result%20Json\" title=\"&quot;Set Result Json&quot; keyword\" class=\"name\">Set Result Json</a>    ${True}\n<a href=\"#Compare%20Images\" title=\"&quot;Compare Images&quot; keyword\" class=\"name\">Compare Images</a>    reference.png    candidate.png\n</pre>",
    "shortdoc": "Set whether comparisons write machine-readable JSON sidecar results.",
    "args": [
     {
@@ -1778,7 +1688,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/VisualTest.py",
-   "lineno": 2181
+   "lineno": 2058
   },
   {
    "name": "Set Screenshot Dir",
@@ -1806,7 +1716,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/VisualTest.py",
-   "lineno": 2116
+   "lineno": 1993
   },
   {
    "name": "Set Screenshot Format",
@@ -1834,7 +1744,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/VisualTest.py",
-   "lineno": 2062
+   "lineno": 1939
   },
   {
    "name": "Set Show Diff",
@@ -1862,7 +1772,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/VisualTest.py",
-   "lineno": 2102
+   "lineno": 1979
   },
   {
    "name": "Set Take Screenshots",
@@ -1890,7 +1800,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/VisualTest.py",
-   "lineno": 2088
+   "lineno": 1965
   },
   {
    "name": "Set Template Detection",
@@ -1918,7 +1828,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/VisualTest.py",
-   "lineno": 1856
+   "lineno": 1734
   },
   {
    "name": "Set Threshold",
@@ -1946,7 +1856,7 @@
    "raises": {},
    "tags": [],
    "source": "DocTest/VisualTest.py",
-   "lineno": 2049
+   "lineno": 1926
   }
  ],
  "typedocs": [

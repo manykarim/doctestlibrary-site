@@ -2,7 +2,7 @@
  "specversion": 4,
  "name": "DocTest.CapabilityCheck",
  "doc": "<p>Preflight capability checker for the DocTest library.</p>\n<p>Provides a keyword to detect whether optional external binaries and Python packages required by various DocTest features are installed.</p>",
- "version": "0.37.0",
+ "version": "0.36.0",
  "type": "LIBRARY",
  "scope": "GLOBAL",
  "docFormat": "HTML",
