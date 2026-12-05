@@ -20,8 +20,18 @@ export default defineNuxtConfig({
   ssr: true,
   nitro: {
     preset: 'github-pages',
-    prerender: { crawlLinks: true, routes: ['/', '/not-found'], failOnError: true },
+    prerender: {
+      crawlLinks: true,
+      routes: ['/', '/not-found', '/styleguide'],
+      failOnError: true,
+      // On Windows, two workers rendering the same route race on a rename in
+      // Nuxt's payload cache (EPERM). One route at a time avoids it; CI runs
+      // on Linux at full concurrency.
+      ...(process.platform === 'win32' ? { concurrency: 1 } : {}),
+    },
   },
+
+  css: ['~/assets/css/tokens.css', '~/assets/css/base.css'],
 
   app: {
     baseURL: BASE,
