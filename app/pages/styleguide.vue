@@ -16,6 +16,8 @@ for (const line of css.split('\n')) {
   if (token && groups.length) groups.at(-1)!.names.push(token[1])
 }
 const colorGroups = groups.filter(g => g.names.length)
+
+const { data: plates } = await useAsyncData('sample-plates', () => queryCollection('samples').path('/samples/plates').first())
 </script>
 
 <template>
@@ -35,6 +37,12 @@ const colorGroups = groups.filter(g => g.names.length)
           <code>--{{ name }}</code>
         </li>
       </ul>
+    </section>
+
+    <section>
+      <h2>Code and terminal</h2>
+      <p>Rendered from <code>content/samples/plates.md</code>, highlighted at build time.</p>
+      <ContentRenderer v-if="plates" :value="plates" />
     </section>
 
     <section>

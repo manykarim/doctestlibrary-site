@@ -1,0 +1,140 @@
+/*
+ * Code and terminal plates. Dark in both themes (the --plate-* tokens do not
+ * change), so highlighted code looks the same everywhere.
+ */
+
+.code-plate,
+.terminal-block {
+  margin: var(--space-5) 0;
+  border: 1px solid var(--plate-line);
+  border-radius: var(--radius);
+  background: var(--plate-bg);
+  color: var(--plate-ink);
+  overflow: hidden;
+}
+
+.plate-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: 0 var(--space-2) 0 0;
+  background: var(--plate-chrome);
+  border-bottom: 1px solid var(--plate-line);
+}
+
+.plate-tab {
+  font: 600 0.8rem/1 var(--font-display);
+  letter-spacing: 0.02em;
+  padding: 13px var(--space-4) 12px;
+  color: var(--plate-ink);
+  border-top: 2px solid var(--plate-accent);
+  background: var(--plate-bg);
+}
+
+.code-plate pre,
+.terminal-block pre {
+  margin: 0;
+  padding: var(--space-4) 0;
+  overflow-x: auto;
+  font: 0.86rem/1.6 var(--font-mono);
+  background: transparent !important;
+  tab-size: 4;
+}
+
+.code-plate pre code {
+  display: block;
+  min-width: max-content;
+  counter-reset: line;
+}
+
+/* Line numbers: CSS-generated, so they are never selected or copied. */
+.code-plate .line {
+  display: block;
+  padding: 0 var(--space-4) 0 0;
+}
+
+.code-plate .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 2.5em;
+  margin-right: var(--space-4);
+  text-align: right;
+  color: var(--plate-dim);
+  user-select: none;
+}
+
+.code-plate.no-numbers .line::before { content: none; }
+.code-plate.no-numbers .line { padding-left: var(--space-4); }
+
+.plate-status {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px var(--space-4);
+  border-top: 1px solid var(--plate-line);
+  background: var(--plate-chrome);
+  color: var(--plate-dim);
+  font: 600 0.7rem/1.2 var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Terminal */
+
+.terminal-session {
+  position: relative;
+}
+
+.terminal-copy {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+.terminal-block pre code {
+  display: block;
+  padding: 0 var(--space-4);
+  min-width: max-content;
+}
+
+.terminal-block .command { color: var(--plate-ink); }
+.terminal-block .output { color: var(--plate-dim); }
+
+/* The prompt is generated content: never selected, never copied. */
+.terminal-block [data-prompt]::before {
+  content: attr(data-prompt) ' ';
+  color: var(--plate-green);
+  user-select: none;
+}
+
+/* Tabs: one radio per shell; the checked one shows its session. */
+.terminal-tabs { display: flex; }
+
+.terminal-tabs .plate-tab {
+  cursor: pointer;
+  border-top-color: transparent;
+  background: transparent;
+  color: var(--plate-dim);
+}
+
+.terminal-block.tabbed .terminal-session { display: none; }
+
+.radio-1:checked ~ .session-1,
+.radio-2:checked ~ .session-2 {
+  display: block;
+}
+
+.radio-1:checked ~ .plate-bar .tab-1,
+.radio-2:checked ~ .plate-bar .tab-2 {
+  border-top-color: var(--plate-accent);
+  background: var(--plate-bg);
+  color: var(--plate-ink);
+}
+
+.radio-1:focus-visible ~ .plate-bar .tab-1,
+.radio-2:focus-visible ~ .plate-bar .tab-2 {
+  outline: 2px solid var(--plate-accent);
+  outline-offset: -4px;
+}
