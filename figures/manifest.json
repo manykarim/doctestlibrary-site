@@ -1,0 +1,411 @@
+{
+  "generated": "2026-12-05",
+  "versions": {
+    "doctest": "0.37.0",
+    "robotframework": "7.5.1",
+    "python": "3.12.3",
+    "tesseract": "5.5.0.20241111",
+    "ghostscript": "10.08.0",
+    "ghostpcl": "10.08.0"
+  },
+  "figures": [
+    {
+      "id": "label-date",
+      "kind": "visual-fail",
+      "keyword": "Compare Images",
+      "args": [
+        "inputs/label_reference.png",
+        "inputs/label_candidate.png"
+      ],
+      "page": 1,
+      "verdict": "fail",
+      "caption": "The ship date changed; DocTest reports the region that differs.",
+      "alt": "Two shipping labels that differ only in the ship date, 2026-11-30 and 2026-12-05. Compare Images fails and outlines the date.",
+      "inputs": [
+        {
+          "file": "inputs/label_reference.png",
+          "sha256": "a996779dc28eaab9ec81ce5bcf51bc9d2ee4fc08299bb467aad89b301e570a06"
+        },
+        {
+          "file": "inputs/label_candidate.png",
+          "sha256": "978f3aca5c957c11fed427f9d2592d10d03f68815406a203cad17a1001d87960"
+        }
+      ],
+      "images": {
+        "reference": {
+          "file": "figures/label-date/reference.webp",
+          "width": 640,
+          "height": 380,
+          "sha256": "7a364fbed8ebea8b3277e18a5df4e0c9de90a0be6909fa7d40e23979f11d24ff"
+        },
+        "candidate": {
+          "file": "figures/label-date/candidate.webp",
+          "width": 640,
+          "height": 380,
+          "sha256": "19f93efe1bdd7e84230d2c26c98d5c0e4d46f2cb01cdbdf5e0ccb4323aceb36f"
+        }
+      },
+      "score": 0.004712844872697519,
+      "notes": [],
+      "regions": [
+        {
+          "x": 273,
+          "y": 155,
+          "width": 55,
+          "height": 17
+        }
+      ]
+    },
+    {
+      "id": "label-date-masked",
+      "kind": "visual-pass",
+      "keyword": "Compare Images",
+      "args": [
+        "inputs/label_reference.png",
+        "inputs/label_candidate.png",
+        "placeholder_file=inputs/label_date_mask.json"
+      ],
+      "page": 1,
+      "verdict": "pass",
+      "caption": "A coordinates mask over the ship date; the comparison passes.",
+      "alt": "The same two shipping labels compared with a mask over the ship date. Compare Images passes because the only difference is masked.",
+      "inputs": [
+        {
+          "file": "inputs/label_reference.png",
+          "sha256": "a996779dc28eaab9ec81ce5bcf51bc9d2ee4fc08299bb467aad89b301e570a06"
+        },
+        {
+          "file": "inputs/label_candidate.png",
+          "sha256": "978f3aca5c957c11fed427f9d2592d10d03f68815406a203cad17a1001d87960"
+        },
+        {
+          "file": "inputs/label_date_mask.json",
+          "sha256": "d7cdca4c8b80c162efea4d0e32ca28c7f06c9319eb36d5dd2ae2cf47bf9a82bd"
+        }
+      ],
+      "images": {
+        "reference": {
+          "file": "figures/label-date-masked/reference.webp",
+          "width": 640,
+          "height": 380,
+          "sha256": "7a364fbed8ebea8b3277e18a5df4e0c9de90a0be6909fa7d40e23979f11d24ff"
+        },
+        "candidate": {
+          "file": "figures/label-date-masked/candidate.webp",
+          "width": 640,
+          "height": 380,
+          "sha256": "19f93efe1bdd7e84230d2c26c98d5c0e4d46f2cb01cdbdf5e0ccb4323aceb36f"
+        }
+      },
+      "score": null,
+      "notes": [],
+      "regions": []
+    },
+    {
+      "id": "badge-moved",
+      "kind": "visual-pass",
+      "keyword": "Compare Images",
+      "args": [
+        "inputs/badge_reference.png",
+        "inputs/badge_moved.png",
+        "move_tolerance=5"
+      ],
+      "page": 1,
+      "verdict": "pass",
+      "caption": "The PAID stamp moved by 3 px; with move_tolerance=5 the comparison passes.",
+      "alt": "Two invoice snippets whose PAID stamp is 3 pixels further right in the candidate. Compare Images with move_tolerance=5 passes, accepting the movement.",
+      "inputs": [
+        {
+          "file": "inputs/badge_reference.png",
+          "sha256": "2102db807f74217de75b9b83cc3d0310b2f341b12d909cbbf8377a741104fa5f"
+        },
+        {
+          "file": "inputs/badge_moved.png",
+          "sha256": "1fcec4acc8f6c52dc55ba4fdfe0c9a7277f4e6c00c15d8ccdba566a155cbbe6f"
+        }
+      ],
+      "images": {
+        "reference": {
+          "file": "figures/badge-moved/reference.webp",
+          "width": 480,
+          "height": 260,
+          "sha256": "15fab81a44eafafab6004f774c8f8d7046aafd83f4639c8d7957a16952ac156d"
+        },
+        "candidate": {
+          "file": "figures/badge-moved/candidate.webp",
+          "width": 480,
+          "height": 260,
+          "sha256": "bb100f48f818689d53e834df479467ddefbd7c239fcbbaa75593854093da00e8"
+        }
+      },
+      "score": 0.036096311555233074,
+      "notes": [],
+      "regions": []
+    },
+    {
+      "id": "status-color",
+      "kind": "visual-fail",
+      "keyword": "Compare Images",
+      "args": [
+        "inputs/status_red.png",
+        "inputs/status_green.png"
+      ],
+      "page": 1,
+      "verdict": "fail",
+      "caption": "Red became green at the same brightness; the color check reports it.",
+      "alt": "A status chip that is red in the reference and green in the candidate, with the same grey value. Compare Images fails on the color change and outlines where the color changed.",
+      "inputs": [
+        {
+          "file": "inputs/status_red.png",
+          "sha256": "1648e534ac51fe84c71f6d196df108eb644a628a535406606c4f5c091da411c1"
+        },
+        {
+          "file": "inputs/status_green.png",
+          "sha256": "782b4348842649b1498811ac6e7f0e4d82aef9134a0be3be5c7c4d2c811a4e1b"
+        }
+      ],
+      "images": {
+        "reference": {
+          "file": "figures/status-color/reference.webp",
+          "width": 480,
+          "height": 200,
+          "sha256": "6f2aa9082c2fce82fda6ecd29998483e6a0339655739c9e09fc916120bae7946"
+        },
+        "candidate": {
+          "file": "figures/status-color/candidate.webp",
+          "width": 480,
+          "height": 200,
+          "sha256": "e4951ccd75dd4c67d702f631bc353d65721a21e9bfc3214fc605be1c6829b435"
+        }
+      },
+      "score": 2.61205174822976e-07,
+      "notes": [],
+      "regions": [
+        {
+          "x": 131,
+          "y": 109,
+          "width": 44,
+          "height": 22
+        }
+      ]
+    },
+    {
+      "id": "invoice-date-id",
+      "kind": "visual-fail",
+      "keyword": "Compare Images",
+      "args": [
+        "inputs/invoice.pdf",
+        "inputs/invoice_diff_date_id.pdf"
+      ],
+      "page": 1,
+      "verdict": "fail",
+      "caption": "Two invoice PDFs rendered and compared page by page.",
+      "alt": "Page 1 of two invoices whose invoice number and dates differ. Compare Images fails and outlines those fields.",
+      "inputs": [
+        {
+          "file": "inputs/invoice.pdf",
+          "sha256": "79b22e4b4ea4f6d6fe2009983ee5def7da1df5a69a44d14f65e966f436ddae97"
+        },
+        {
+          "file": "inputs/invoice_diff_date_id.pdf",
+          "sha256": "2f4351421b9982913548790f95face3bb3ab7e167864f3a71e62c62ed710c6cb"
+        }
+      ],
+      "images": {
+        "reference": {
+          "file": "figures/invoice-date-id/reference.webp",
+          "width": 1700,
+          "height": 2200,
+          "sha256": "064fe0cd6f0844dc2ef68c5977cd38e0a6514fd3354935b916cbd8beaf13a05a"
+        },
+        "candidate": {
+          "file": "figures/invoice-date-id/candidate.webp",
+          "width": 1700,
+          "height": 2200,
+          "sha256": "a0559e6e635d40b6a783e6ecae1c52692813246390781228a19c9fc46f224558"
+        }
+      },
+      "score": 0.0013521099054225605,
+      "notes": [],
+      "regions": [
+        {
+          "x": 1218,
+          "y": 802,
+          "width": 103,
+          "height": 21
+        },
+        {
+          "x": 1064,
+          "y": 802,
+          "width": 58,
+          "height": 21
+        },
+        {
+          "x": 157,
+          "y": 802,
+          "width": 149,
+          "height": 26
+        },
+        {
+          "x": 810,
+          "y": 801,
+          "width": 112,
+          "height": 27
+        },
+        {
+          "x": 988,
+          "y": 693,
+          "width": 13,
+          "height": 21
+        },
+        {
+          "x": 1110,
+          "y": 563,
+          "width": 13,
+          "height": 19
+        },
+        {
+          "x": 1064,
+          "y": 563,
+          "width": 29,
+          "height": 21
+        },
+        {
+          "x": 1500,
+          "y": 381,
+          "width": 15,
+          "height": 22
+        },
+        {
+          "x": 1335,
+          "y": 381,
+          "width": 52,
+          "height": 23
+        },
+        {
+          "x": 1451,
+          "y": 325,
+          "width": 32,
+          "height": 23
+        },
+        {
+          "x": 1507,
+          "y": 270,
+          "width": 65,
+          "height": 23
+        },
+        {
+          "x": 1473,
+          "y": 270,
+          "width": 14,
+          "height": 23
+        },
+        {
+          "x": 1306,
+          "y": 182,
+          "width": 10,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "id": "invoice-content",
+      "kind": "findings",
+      "keyword": "Compare Pdf Documents",
+      "args": [
+        "inputs/invoice.pdf",
+        "inputs/invoice_diff_date_id.pdf",
+        "compare=text"
+      ],
+      "page": 1,
+      "verdict": "fail",
+      "caption": "Compare Pdf Documents with compare=text lists the text that differs.",
+      "alt": "A table of the text differences Compare Pdf Documents found between two invoices.",
+      "inputs": [
+        {
+          "file": "inputs/invoice.pdf",
+          "sha256": "79b22e4b4ea4f6d6fe2009983ee5def7da1df5a69a44d14f65e966f436ddae97"
+        },
+        {
+          "file": "inputs/invoice_diff_date_id.pdf",
+          "sha256": "2f4351421b9982913548790f95face3bb3ab7e167864f3a71e62c62ed710c6cb"
+        }
+      ],
+      "findings": [
+        {
+          "facet": "text",
+          "description": "Page 1 text content differs.",
+          "changes": [
+            {
+              "before": "INV-2025-001234",
+              "after": "INV-2025-109876"
+            },
+            {
+              "before": "Job ID: JOB-2025-5678",
+              "after": "Job ID: JOB-2025-9876"
+            },
+            {
+              "before": "October 15, 2025",
+              "after": "October 28, 2025"
+            },
+            {
+              "before": "November 14, 2025",
+              "after": ""
+            },
+            {
+              "before": "",
+              "after": "December 12, 2025"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "invoice-print-text",
+      "kind": "findings",
+      "keyword": "Compare Print Job Text",
+      "args": [
+        "inputs/invoice.ps",
+        "inputs/invoice_diff_date_id.ps"
+      ],
+      "page": 1,
+      "verdict": "fail",
+      "caption": "Compare Print Job Text lists the text that differs between two PostScript jobs.",
+      "alt": "A table of the text differences Compare Print Job Text found between two PostScript print jobs of the invoices.",
+      "inputs": [
+        {
+          "file": "inputs/invoice.ps",
+          "sha256": "d9387da1a51de68178a25d7c5c64a6fb306bd67006b5173d77b0e08566d0c515"
+        },
+        {
+          "file": "inputs/invoice_diff_date_id.ps",
+          "sha256": "27813529c5a9cbf6f7ac87f86fe205ab378f296b3b3854bf75e1101ce479be1c"
+        }
+      ],
+      "findings": [
+        {
+          "facet": "text",
+          "description": "page 1: 9 differences",
+          "changes": [
+            {
+              "before": "Invoice No: INV-2025-001234",
+              "after": "Invoice No: INV-2025-109876"
+            },
+            {
+              "before": "Date: October 15, 2025",
+              "after": "Date: October 28, 2025"
+            },
+            {
+              "before": "Tel: +1 (206) 555-0199 | Email: billing@globalship.com Due Date: November 14, 2025",
+              "after": "Tel: +1 (206) 555-0199 | Email: billing@globalship.com Due Date: December 12, 2025"
+            },
+            {
+              "before": "Horizon Manufacturing Ltd. Job ID: JOB-2025-5678",
+              "after": "Horizon Manufacturing Ltd. Job ID: JOB-2025-9876"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -19,6 +19,7 @@ const colorGroups = groups.filter(g => g.names.length)
 
 const { data: plates } = await useAsyncData('sample-plates', () => queryCollection('samples').path('/samples/plates').first())
 const { data: components } = await useAsyncData('sample-components', () => queryCollection('samples').path('/samples/components').first())
+const { data: figures } = await useAsyncData('sample-figures', () => queryCollection('samples').path('/samples/figures').first())
 </script>
 
 <template>
@@ -51,6 +52,12 @@ const { data: components } = await useAsyncData('sample-components', () => query
       <p>Rendered from <code>content/samples/components.md</code>.</p>
       <ContentRenderer v-if="components" :value="components" />
       <p><Verified version="0.37.0" /></p>
+    </section>
+
+    <section>
+      <h2>Comparison figures</h2>
+      <p>Rendered from <code>content/samples/figures.md</code>; data from <code>figures/manifest.json</code>.</p>
+      <ContentRenderer v-if="figures" :value="figures" />
     </section>
 
     <section>

@@ -1,0 +1,12 @@
+[
+  {
+    "page": "all",
+    "name": "Ship date",
+    "type": "coordinates",
+    "unit": "px",
+    "x": 180,
+    "y": 142,
+    "width": 260,
+    "height": 40
+  }
+]
