@@ -14,7 +14,8 @@ function spec(keywords: object[], extra: object = {}) {
   return { specversion: 4, doc: '<p>Library.</p>', inits: [], keywords, typedocs: [], ...extra }
 }
 
-const real = (lib: string) => JSON.parse(readFileSync(`content/libdoc/${lib}-0.37.0.json`, 'utf8'))
+// A fixed copy of the 0.37.0 Libdoc: the documented version in content/ changes on every import.
+const real = (lib: string) => JSON.parse(readFileSync(`test/fixtures/libdoc/${lib}-0.37.0.json`, 'utf8'))
 
 describe('documentation HTML', () => {
   it('rewrites keyword and section links to site paths under the base', async () => {
