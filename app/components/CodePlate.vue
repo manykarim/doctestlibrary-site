@@ -28,6 +28,7 @@ const LABELS: Record<string, string> = {
   'html': 'HTML',
   'css': 'CSS',
   'ini': 'INI',
+  'text': 'Text',
 }
 
 const label = computed(() => LABELS[props.language] ?? (props.language || 'Text'))

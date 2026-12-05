@@ -67,6 +67,9 @@
 }
 
 .code-plate.no-numbers .line::before { content: none; }
+
+/* Plain text: no highlighted lines, so no numbers; keep the inset. */
+.code-plate pre code:not(:has(.line)) { padding: 0 var(--space-4); }
 .code-plate.no-numbers .line { padding-left: var(--space-4); }
 
 .plate-status {

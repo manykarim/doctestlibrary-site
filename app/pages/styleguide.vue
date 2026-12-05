@@ -18,10 +18,11 @@ for (const line of css.split('\n')) {
 const colorGroups = groups.filter(g => g.names.length)
 
 const { data: plates } = await useAsyncData('sample-plates', () => queryCollection('samples').path('/samples/plates').first())
+const { data: components } = await useAsyncData('sample-components', () => queryCollection('samples').path('/samples/components').first())
 </script>
 
 <template>
-  <main class="styleguide">
+  <div class="styleguide">
     <p class="eyebrow">Style guide</p>
     <h1>Tokens and components</h1>
     <p>
@@ -43,6 +44,13 @@ const { data: plates } = await useAsyncData('sample-plates', () => queryCollecti
       <h2>Code and terminal</h2>
       <p>Rendered from <code>content/samples/plates.md</code>, highlighted at build time.</p>
       <ContentRenderer v-if="plates" :value="plates" />
+    </section>
+
+    <section>
+      <h2>Content components</h2>
+      <p>Rendered from <code>content/samples/components.md</code>.</p>
+      <ContentRenderer v-if="components" :value="components" />
+      <p><Verified version="0.37.0" /></p>
     </section>
 
     <section>
@@ -90,14 +98,12 @@ const { data: plates } = await useAsyncData('sample-plates', () => queryCollecti
     </section>
 
     <slot />
-  </main>
+  </div>
 </template>
 
 <style scoped>
 .styleguide {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: var(--space-6) var(--space-4) var(--space-8);
+  padding-bottom: var(--space-8);
 }
 
 .swatches {

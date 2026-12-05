@@ -20,7 +20,7 @@ check(scriptAt > 0 && (styleAt < 0 || scriptAt < styleAt), 'theme script does no
 
 await withSite(async (open) => {
   const page = await open('styleguide')
-  const toggle = page.locator('.theme-toggle')
+  const toggle = page.locator('.site-header .theme-toggle')
   let reached = false
   for (let i = 0; i < 40 && !reached; i++) {
     await page.keyboard.press('Tab')
@@ -44,6 +44,8 @@ await withSite(async (open) => {
   check(firstPaintTheme === 'dark', `next page starts as ${firstPaintTheme ?? 'unset'}, not dark`)
   const bg = await next.evaluate(() => getComputedStyle(document.body).backgroundColor)
   check(bg === 'rgb(18, 20, 24)', `next page background is ${bg}, not the dark paper`)
+  const shown = await next.evaluate(() => document.querySelector('.page-shell')?.getBoundingClientRect().height ?? 0)
+  check(shown > 100, `next page content is not shown in the dark theme (height ${shown})`)
 })
 
 if (failures.length) {

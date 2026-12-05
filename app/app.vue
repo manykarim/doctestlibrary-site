@@ -4,5 +4,7 @@ const { launched } = useSiteHead()
 
 <template>
   <PreviewNotice v-if="!launched" />
-  <NuxtPage />
+  <NuxtLayout>
+    <NuxtPage />
+  </NuxtLayout>
 </template>

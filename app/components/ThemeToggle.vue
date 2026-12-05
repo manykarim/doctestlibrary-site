@@ -66,14 +66,20 @@ function toggle() {
   stroke-linejoin: round;
 }
 
-/* The icon shows the theme the button switches to. */
-.to-light { display: none; }
+</style>
 
-:global(:root[data-theme="dark"]) .to-light { display: block; }
-:global(:root[data-theme="dark"]) .to-dark { display: none; }
+<style>
+/*
+ * The icon shows the theme the button switches to. Unscoped on purpose:
+ * in a scoped block, Vue drops everything after :global(), which would hide
+ * the whole page instead of one icon.
+ */
+.theme-toggle .to-light { display: none; }
+:root[data-theme="dark"] .theme-toggle .to-light { display: block; }
+:root[data-theme="dark"] .theme-toggle .to-dark { display: none; }
 
 @media (prefers-color-scheme: dark) {
-  :global(:root:not([data-theme="light"])) .to-light { display: block; }
-  :global(:root:not([data-theme="light"])) .to-dark { display: none; }
+  :root:not([data-theme="light"]) .theme-toggle .to-light { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .to-dark { display: none; }
 }
 </style>
