@@ -7,13 +7,14 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "nuxt dev",
+    "dev": "node scripts/build-reference.mjs && nuxt dev",
+    "libdoc": "node scripts/build-reference.mjs",
     "build": "nuxt build",
-    "generate": "nuxt generate && node scripts/postgenerate.mjs",
+    "generate": "node scripts/build-reference.mjs && nuxt generate && node scripts/postgenerate.mjs",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "test": "vitest run",
-    "verify": "vitest run && nuxt generate && node scripts/postgenerate.mjs && node scripts/check-output.mjs"
+    "verify": "vitest run && node scripts/build-reference.mjs && nuxt generate && node scripts/postgenerate.mjs && node scripts/check-output.mjs"
   },
   "dependencies": {
     "@nuxt/content": "3.17.0",
@@ -26,6 +27,7 @@
     "@vue/test-utils": "2.6.0",
     "happy-dom": "21.0.4",
     "playwright-core": "1.65.2",
+    "sanitize-html": "2.18.2",
     "shiki": "4.6.0",
     "vitest": "5.1.2"
   }

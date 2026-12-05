@@ -41,6 +41,9 @@ export default defineNuxtConfig({
   ssr: true,
   nitro: {
     preset: 'github-pages',
+    // The generated keyword reference (scripts/build-reference.mjs), read by
+    // server/api/reference during prerendering only.
+    serverAssets: [{ baseName: 'reference', dir: '../app/generated/reference' }],
     prerender: {
       crawlLinks: true,
       routes: ['/', '/not-found', '/styleguide', ...guideRoutes],

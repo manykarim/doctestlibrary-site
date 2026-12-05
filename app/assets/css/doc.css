@@ -168,3 +168,72 @@
   .doc { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'crumb' 'header' 'toc' 'body'; }
   .doc-toc { position: static; margin-bottom: var(--space-5); }
 }
+
+/* Keyword reference */
+
+.reference-main { max-width: 900px; }
+
+.keyword-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+.keyword-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+
+.keyword-list li > :last-child { color: var(--dim); }
+.keyword-list a { font-weight: 600; }
+
+.keyword-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--dim);
+}
+
+.keyword-tag {
+  padding: 1px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.overview { margin-bottom: var(--space-5); }
+
+/* Libdoc HTML: its tables scroll inside their own box. */
+.libdoc table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: var(--space-4) 0;
+  font-size: 0.92rem;
+}
+
+.libdoc th,
+.libdoc td {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.libdoc th { background: var(--chrome); }
+
+@media (max-width: 640px) {
+  .keyword-list li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+
+/* Long URLs in prose wrap instead of widening the page. */
+.prose a,
+.libdoc a { overflow-wrap: anywhere; }

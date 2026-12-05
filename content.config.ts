@@ -17,6 +17,12 @@ export default defineContentConfig({
         since: z.string().optional(),
       }),
     }),
+    // Authored overviews shown above each library's generated reference.
+    libraries: defineCollection({
+      type: 'page',
+      source: 'libraries/*.md',
+      schema: z.object({ summary: z.string() }),
+    }),
     // Component samples for /styleguide; not pages of their own.
     samples: defineCollection({ type: 'page', source: 'samples/*.md' }),
   },
