@@ -14,8 +14,8 @@ describe.each([['light', light], ['dark', dark]] as const)('%s theme meets WCAG 
     expect(contrast(t[text], t[ground])).toBeGreaterThanOrEqual(AA)
   })
 
-  it('on-accent on accent (buttons)', () => {
-    expect(contrast(t['on-accent'], t.accent)).toBeGreaterThanOrEqual(AA)
+  it.each(['accent', 'pass', 'fail'])('on-accent on %s (buttons, verdict chips)', (ground) => {
+    expect(contrast(t['on-accent'], t[ground])).toBeGreaterThanOrEqual(AA)
   })
 
   it.each(PLATE_TEXT)('%s on plate-bg', (text) => {

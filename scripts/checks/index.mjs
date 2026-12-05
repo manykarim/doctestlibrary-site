@@ -1,5 +1,6 @@
 import { BASE, isLaunched } from '../../site.config.mjs'
 import { checkBundle } from './bundle.mjs'
+import { checkFigures, FIGURE_DIRS } from './figures.mjs'
 import { checkMetadata } from './metadata.mjs'
 import { checkPaths } from './paths.mjs'
 import { checkPreviewMode } from './preview.mjs'
@@ -12,7 +13,7 @@ export { BASE }
  * Every output check; returns a list of problems, empty when all pass.
  * `only` limits the run to some checks, for tests of one check.
  */
-export function runChecks(dir, { base = BASE, launched = isLaunched(), only, referenceDirs = REFERENCE_DIRS } = {}) {
+export function runChecks(dir, { base = BASE, launched = isLaunched(), only, referenceDirs = REFERENCE_DIRS, figureDirs = FIGURE_DIRS } = {}) {
   const checks = {
     paths: () => checkPaths(dir, base),
     metadata: () => checkMetadata(dir),
@@ -20,6 +21,7 @@ export function runChecks(dir, { base = BASE, launched = isLaunched(), only, ref
     bundle: () => checkBundle(dir),
     tokens: () => checkTokens(dir),
     reference: () => checkReference(dir, referenceDirs),
+    figures: () => checkFigures(figureDirs),
   }
   return Object.entries(checks)
     .filter(([name]) => !only || only.includes(name))

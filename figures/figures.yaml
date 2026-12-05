@@ -1,0 +1,81 @@
+# Figure definitions. Each figure is one DocTest keyword call on files in
+# figures/inputs/ (${INPUTS}). `python figures/regenerate.py` runs them all
+# and fails if a call ends with a verdict other than `expect`.
+#
+# kind:
+#   visual-fail  reference, candidate, and the candidate with detected regions
+#   visual-pass  reference and candidate, and what the comparison accepted
+#   findings     a table of the comparison's findings (no page images)
+
+- id: label-date
+  kind: visual-fail
+  keyword: Compare Images
+  args: ['${INPUTS}/label_reference.png', '${INPUTS}/label_candidate.png']
+  expect: fail
+  caption: The ship date changed; DocTest reports the region that differs.
+  alt: >-
+    Two shipping labels that differ only in the ship date, 2026-11-30 and
+    2026-12-05. Compare Images fails and outlines the date.
+
+- id: label-date-masked
+  kind: visual-pass
+  keyword: Compare Images
+  args: ['${INPUTS}/label_reference.png', '${INPUTS}/label_candidate.png', 'placeholder_file=${INPUTS}/label_date_mask.json']
+  expect: pass
+  caption: A coordinates mask over the ship date; the comparison passes.
+  alt: >-
+    The same two shipping labels compared with a mask over the ship date.
+    Compare Images passes because the only difference is masked.
+
+- id: badge-moved
+  kind: visual-pass
+  keyword: Compare Images
+  args: ['${INPUTS}/badge_reference.png', '${INPUTS}/badge_moved.png', 'move_tolerance=5']
+  expect: pass
+  caption: The PAID stamp moved by 3 px; with move_tolerance=5 the comparison passes.
+  alt: >-
+    Two invoice snippets whose PAID stamp is 3 pixels further right in the
+    candidate. Compare Images with move_tolerance=5 passes, accepting the
+    movement.
+
+- id: status-color
+  kind: visual-fail
+  keyword: Compare Images
+  args: ['${INPUTS}/status_red.png', '${INPUTS}/status_green.png']
+  expect: fail
+  caption: Red became green at the same brightness; the color check reports it.
+  alt: >-
+    A status chip that is red in the reference and green in the candidate,
+    with the same grey value. Compare Images fails on the color change and
+    outlines where the color changed.
+
+- id: invoice-date-id
+  kind: visual-fail
+  keyword: Compare Images
+  args: ['${INPUTS}/invoice.pdf', '${INPUTS}/invoice_diff_date_id.pdf']
+  page: 1
+  expect: fail
+  caption: Two invoice PDFs rendered and compared page by page.
+  alt: >-
+    Page 1 of two invoices whose invoice number and dates differ. Compare
+    Images fails and outlines those fields.
+
+- id: invoice-content
+  kind: findings
+  keyword: Compare Pdf Documents
+  args: ['${INPUTS}/invoice.pdf', '${INPUTS}/invoice_diff_date_id.pdf', 'compare=text']
+  expect: fail
+  caption: Compare Pdf Documents with compare=text lists the text that differs.
+  alt: >-
+    A table of the text differences Compare Pdf Documents found between two
+    invoices.
+
+- id: invoice-print-text
+  kind: findings
+  keyword: Compare Print Job Text
+  args: ['${INPUTS}/invoice.ps', '${INPUTS}/invoice_diff_date_id.ps']
+  expect: fail
+  caption: Compare Print Job Text lists the text that differs between two PostScript jobs.
+  alt: >-
+    A table of the text differences Compare Print Job Text found between two
+    PostScript print jobs of the invoices.

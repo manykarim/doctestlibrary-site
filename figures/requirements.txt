@@ -1,0 +1,4 @@
+# Tools to regenerate the figures (python figures/regenerate.py).
+# The DocTest version here is the one the figures document.
+-r requirements-test.txt
+robotframework-doctestlibrary==0.37.0

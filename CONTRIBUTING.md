@@ -72,3 +72,39 @@ without activity. If the release check has not run for a while:
 3. Select **Run workflow** to catch up immediately.
 
 The on-demand run works even while the schedule is disabled.
+
+## Figures
+
+The comparison figures on the site come from real DocTest runs. Never edit
+an image in `public/figures/` by hand; the build compares every figure and
+input with the hashes in `figures/manifest.json` and fails on a difference.
+
+To regenerate all figures (for example after a DocTest release changed how
+comparisons behave):
+
+1. Install the system tools DocTest needs for the inputs: Tesseract,
+   Ghostscript and GhostPCL, on PATH.
+2. Set `robotframework-doctestlibrary==<version>` in `figures/requirements.txt`.
+3. Create the environment and run the figures:
+
+   ```bash
+   python -m venv figures/.venv
+   figures/.venv/bin/python -m pip install -r figures/requirements.txt
+   figures/.venv/bin/python figures/regenerate.py
+   ```
+
+   On Windows, use `figures\.venv\Scripts\python` instead of
+   `figures/.venv/bin/python`.
+
+`regenerate.py` runs `figures/generate.robot`, which calls the keyword of
+every definition in `figures/figures.yaml` and fails if a verdict differs
+from the expected one. Only then does `figures/build.py` write the images
+and the manifest. Review the changed images in the pull request.
+
+To add a figure: add its input files to `figures/inputs/` with an entry in
+`figures/inputs/SOURCES.md`, add a definition to `figures/figures.yaml` and a
+test row to `figures/generate.robot`, regenerate, and reference it from a
+guide with `::comparison-figure{id="<id>"}`. The inputs are recreated with
+`python figures/make_inputs.py <path to robotframework-doctestlibrary/testdata>`.
+
+Other images under `public/` need an entry in `public/images/SOURCES.md`.
