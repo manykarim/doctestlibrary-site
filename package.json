@@ -30,7 +30,7 @@
     "pagefind": "1.6.0",
     "playwright-core": "1.65.2",
     "sanitize-html": "2.18.2",
-    "shiki": "4.6.0",
+    "shiki": "4.6.1",
     "vitest": "5.1.2",
     "yaml": "2.9.1"
   }
