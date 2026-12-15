@@ -2,7 +2,7 @@
  "specversion": 4,
  "name": "DocTest.PdfTest",
  "doc": "<p>Robot Framework library for PDF content and structure comparison.</p>\n<p>Optional initialization arguments:</p>\n<table border=\"1\">\n<tr>\n<th>Argument</th>\n<th>Description</th>\n</tr>\n<tr>\n<td><code>character_replacements</code></td>\n<td>Dict mapping characters to replacements, applied to all text extraction/comparison. Example: <code>{' ': ' '}</code> to normalize non-breaking spaces.</td>\n</tr>\n<tr>\n<td><code>result_json</code></td>\n<td>When <code>True</code>, every comparison writes a JSON sidecar to <code>{OUTPUT_DIR}/doctest_results/</code>. When omitted, the Robot variable <code>${DOCTEST_RESULT_JSON}</code> decides when each comparison runs (off unless it is set to a true value).</td>\n</tr>\n</table>",
- "version": "0.37.0",
+ "version": "0.38.0",
  "type": "LIBRARY",
  "scope": "TEST",
  "docFormat": "HTML",
