@@ -2,7 +2,7 @@
  "specversion": 4,
  "name": "DocTest.VisualTest",
  "doc": "<p>Documentation for library <code>DocTest.VisualTest</code>.</p>",
- "version": "0.37.0",
+ "version": "0.38.0",
  "type": "LIBRARY",
  "scope": "TEST",
  "docFormat": "HTML",
